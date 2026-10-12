@@ -1,0 +1,2 @@
+# Preserve source snapshots byte-for-byte, including original NOAA whitespace.
+Task2/data/raw/*.txt -text -whitespace

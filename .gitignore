@@ -1,0 +1,22 @@
+# Local Python environments and installed dependencies
+.deps/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Re-downloadable NOAA grid caches and local distribution bundles
+Task2/data/raw/*.nc
+Task2/data/raw/*.part
+*_review_bundle.zip
+
+# Machine-specific files and credentials
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+*.pem
+*.key

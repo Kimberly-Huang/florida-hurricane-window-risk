@@ -1,0 +1,41 @@
+{
+  "years": [
+    1982,
+    2025
+  ],
+  "n_years": 44,
+  "n_variables": 13,
+  "precursor_period": "September",
+  "issue_date_design": "2026-10-10",
+  "target_window": "Oct 26\u2013Nov 10 inclusive (16 days)",
+  "retained_2pc": 0.5081783372567179,
+  "retained_3pc": 0.6732715317563068,
+  "components_for_80pct": 5,
+  "rotated_variance_fraction": {
+    "F1": 0.27670976560191607,
+    "F2": 0.22149641209226006,
+    "F3": 0.17506535406213203
+  },
+  "below_50pct_variable_retention": [
+    "shear_gulf_ms",
+    "nino34_c"
+  ],
+  "bootstrap_3pc_retention_quantiles": [
+    0.660149455748698,
+    0.6916206925688284,
+    0.7338316419063609
+  ],
+  "bootstrap_subspace_angle_quantiles": [
+    10.422955896611981,
+    22.14273517656627,
+    73.04291636740422
+  ],
+  "detrended_retained_3pc": 0.6204479080379588,
+  "warnings": [
+    "PCA preserves predictor variance, not necessarily predictive signal.",
+    "Retrospective reanalysis is not an archived real-time data vintage.",
+    "September monthly background shear is not daily shear magnitude.",
+    "Three drivers cannot establish an exact-event risk model with zero observed positive outcomes.",
+    "Subregion selection and equal per-variable weighting are modeling assumptions."
+  ]
+}

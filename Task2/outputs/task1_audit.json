@@ -1,0 +1,46 @@
+{
+  "raw_url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+  "raw_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4",
+  "track_points": 1388,
+  "storms": 91,
+  "csv_counts_reproduced": true,
+  "regional_hurricanes": 43,
+  "regional_major": 12,
+  "regional_cat4plus": 7,
+  "florida_box_landfall_records": 12,
+  "florida_box_unique_storms": 11,
+  "florida_box_cat4plus_records": 0,
+  "caveat": "Florida box is an approximate geographical filter, not a fully audited coastline definition.",
+  "trends": [
+    {
+      "start": 1851,
+      "end": 2025,
+      "years": 175,
+      "storms": 91,
+      "mk_p": 0.010513868728409998,
+      "poisson_p": 0.013865337620957235,
+      "poisson_change_per_decade_pct": 5.350519603299373,
+      "pearson_dispersion": 0.8026573722299047
+    },
+    {
+      "start": 1966,
+      "end": 2025,
+      "years": 60,
+      "storms": 38,
+      "mk_p": 0.03150003135246005,
+      "poisson_p": 0.11584174347048963,
+      "poisson_change_per_decade_pct": 16.21657556993886,
+      "pearson_dispersion": 0.9159747784617427
+    },
+    {
+      "start": 1982,
+      "end": 2025,
+      "years": 44,
+      "storms": 29,
+      "mk_p": 0.05721712533707823,
+      "poisson_p": 0.12255238836670763,
+      "poisson_change_per_decade_pct": 26.069552552674967,
+      "pearson_dispersion": 0.7059772913713213
+    }
+  ]
+}

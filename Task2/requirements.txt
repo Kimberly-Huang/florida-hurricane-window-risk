@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+statsmodels
+xarray
+netCDF4
+cftime
+nbformat
+nbclient
+ipykernel
