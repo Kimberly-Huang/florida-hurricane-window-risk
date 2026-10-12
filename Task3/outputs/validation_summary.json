@@ -1,0 +1,10 @@
+{
+  "regional_count_pearson_dispersion": 0.7112392037661969,
+  "fit_gradient_norm": 1.6159542802200872e-07,
+  "all_target_event_labels_zero": true,
+  "forecast_validation_scope": "regional storm count and regional occurrence only",
+  "exact_target_calibration": "not identifiable/validated with zero historical positives",
+  "current_nino34_out_of_range": true,
+  "climate_only_validation_metric": 0.911291701310506,
+  "pca3_validation_metric": 0.8547230762214872
+}

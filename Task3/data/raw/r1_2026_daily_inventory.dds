@@ -1,0 +1,16 @@
+Dataset {
+    Float32 level[level = 17];
+    Float32 lat[lat = 73];
+    Float32 lon[lon = 144];
+    Float64 time[time = 76];
+    Grid {
+     ARRAY:
+        Float32 uwnd[time = 76][level = 17][lat = 73][lon = 144];
+     MAPS:
+        Float64 time[time = 76];
+        Float32 level[level = 17];
+        Float32 lat[lat = 73];
+        Float32 lon[lon = 144];
+    } uwnd;
+    Float64 time_bnds[time = 76][nbnds = 2];
+} Datasets/ncep.reanalysis.dailyavgs/pressure/uwnd.2026.nc;

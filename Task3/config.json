@@ -1,0 +1,18 @@
+{
+  "issue_date": "2026-10-12",
+  "target_year": 2026,
+  "target_start": "2026-10-26T00:00:00Z",
+  "target_end_exclusive": "2026-11-11T00:00:00Z",
+  "precursor_month": 9,
+  "training_years": [1982, 2025],
+  "conversion_calibration_years": [1966, 2025],
+  "conversion_prior_alpha": 0.5,
+  "conversion_prior_beta": 0.5,
+  "intercept_prior_mean": -0.6931471805599453,
+  "intercept_prior_sd": 2.0,
+  "factor_slope_prior_sd": 0.5,
+  "numerical_integration_power": 15,
+  "seed": 20261012,
+  "status": "conditional_research_baseline_not_operationally_validated",
+  "notes": "Model choices recorded before fitting. September SST/ENSO observed; nine atmospheric inputs marginalized, not passed off as observations. Three factors are the Task2 definition."
+}

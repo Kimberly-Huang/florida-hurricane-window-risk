@@ -10,6 +10,9 @@ __pycache__/
 # Re-downloadable NOAA grid caches and local distribution bundles
 Task2/data/raw/*.nc
 Task2/data/raw/*.part
+Task3/data/raw/*.nc
+Task3/data/raw/*.part
+Task3/data/raw/core_access_attempt.html
 *_review_bundle.zip
 
 # Machine-specific files and credentials

@@ -12,18 +12,19 @@ The target is **at least one Florida coastal landfall at Category 4 or 5 intensi
 |---|---|---|
 | 1. Historical data processing and trend discovery | Analysis completed and independently reproduced; landfall geography remains an approximate filter | [Storm history notebook](Storm_history.ipynb), [review](Task2/Task1_Review.md) |
 | 2. Weather variable reduction | First empirical analysis completed; information-preservation criterion remains unresolved | [Weather drivers notebook](Task2/Weather_drivers.ipynb), [findings](Task2/Task2_Findings.md) |
-| 3. Predictive risk modeling | Pending | Event-label and modeling design must address zero exact-event observations |
+| 3. Predictive risk modeling | Conditional research baseline computed; exact-event calibration unresolved | [Executed model notebook](Task3/Predictive_risk_model.ipynb), [findings](Task3/Task3_Findings.md) |
 | 4. Scenario simulation and uncertainty | Pending | Planned 5,000+ simulations |
 | 5. Emergency management briefing | Pending | Probability estimate and operational action threshold |
 
-No final 2026 event probability or operational spending threshold has been issued.
+Task 3 produces a **1.12% conditional research baseline** as of October 12, 2026. It depends materially on the rare-event prior and missing-weather assumptions; it is not an operationally validated forecast. No operational spending threshold has been issued.
 
 ## Current findings
 
 - **Task 1:** 91 tropical/subtropical storms and 1,388 track points in the regional October 26–November 10 window over 1851–2025. Seven storms reached Category 4–5 within that region and window; the original Florida-box filter contains **zero Category 4–5 landfall records**. Zero observed events is not proof of zero risk.
 - **Trends:** the full historical record shows significant growth in regional storm counts, while conclusions in modern observation periods depend on the test and start year. This is not a trend estimate for the exact Florida landfall event.
 - **Task 2:** 44 annual observations (1982–2025), with 13 September environmental predictors from NOAA. Three rotated principal components retain **67.33%** of standardized predictor variance; ENSO and Gulf wind shear are weakly represented.
-- **Timing:** the initial feature design assumes an October 10, 2026 issue date, using September background conditions. It has not been silently advanced to a later issue date. Historical reanalysis vintages and release delays still require evaluation before operational forecasting.
+- **Task 3:** a three-factor regional Poisson model and an explicit Beta landfall/intensity conversion model give 1.12%, with an approximate model-conditional 95% probability interval of 0.00086%–6.48%. This does not encompass all structural uncertainty. Regional-count backtests do not validate the exact landfall probability.
+- **Timing and availability:** Task 2 initially assumed October 10, 2026; Task 3 explicitly advances the issue date to October 12 while keeping September precursor definitions. Current SST/ENSO are observed, but nine atmospheric variables are integrated over a modeled distribution because NOAA R1 production stopped in March 2026. Historical data vintages and release delays remain limitations.
 
 ![Historical storm tracks during the calendar window](Task1/task1_map.png)
 
@@ -43,6 +44,15 @@ Task2/
   data/                       Annual features, variable dictionary, manifest
     raw/                      Versioned HURDAT2 / Niño text; local grid cache
   outputs/                    Figures, scores, loadings and diagnostics
+Task3/
+  Predictive_risk_model.ipynb  Executed conditional risk model and validation
+  Task3_Findings.md            Methods, limitations and submission paragraph
+  prepare_task3_data.py        Current observations and event exposure audit
+  model_task3.py               Poisson thinning, integration and backtesting
+  test_task3.py                Numerical, provenance and data-contract checks
+  config.json                 Recorded modeling choices
+  data/                       Current inputs, exposure tables and source snapshots
+  outputs/                    Probability, sensitivity, validation and figures
 ```
 
 ## Reproduce the existing results
@@ -60,6 +70,9 @@ The annual feature tables and the HURDAT2 release used for the audit are version
 ```sh
 python Task2/reduce_weather.py
 python Task2/audit_task1.py
+python Task3/prepare_task3_data.py
+python Task3/model_task3.py
+python Task3/test_task3.py
 ```
 
 Open `Task2/Weather_drivers.ipynb` to follow the analysis step by step. To rebuild the annual weather inputs from NOAA, download the regional grid subsets first:
@@ -84,3 +97,5 @@ NOAA regional NetCDF downloads, installed dependencies, notebook checkpoints and
 Data provided by NOAA PSL, Boulder, Colorado, USA. Exact request URLs and hashes are recorded in [source_manifest.json](Task2/data/source_manifest.json); the HURDAT2 release and hash are recorded in [task1_audit.json](Task2/outputs/task1_audit.json).
 
 See [Task 2 documentation](Task2/README.md) for factor-transform interfaces, validation boundaries and next steps.
+
+See [Task 3 documentation](Task3/README.md) for the conditional probability model, current-data gap, sensitivity analysis and reproduction instructions. The R1 availability correction is documented by [NOAA's data notices](https://psl.noaa.gov/data/notices/).

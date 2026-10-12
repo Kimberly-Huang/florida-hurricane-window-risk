@@ -1,5 +1,7 @@
 # Task 2 — Weather Variable Reduction
 
+**Availability correction — October 12, 2026:** NOAA R1 production stopped on March 17, 2026 ([NOAA notice](https://psl.noaa.gov/data/notices/)). The historical factor analysis below remains unchanged, but the nine September 2026 atmospheric predictors cannot be obtained from the same production stream. [Task 3](../Task3/Task3_Findings.md) explicitly treats them as missing and reports a conditional research baseline. Completion of this historical PCA does not establish availability of all current forecast inputs.
+
 **Result: an exploratory three-driver representation is reproducible, but the strong claim that no key information is lost is not supported by this dataset.** Three components retain 67.33% of standardized predictor variance. Keep the original variables for later predictive validation.
 
 ## Forecast design and sample
