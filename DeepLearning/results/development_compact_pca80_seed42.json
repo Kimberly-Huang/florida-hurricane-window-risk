@@ -1,0 +1,18 @@
+{
+  "selected_epochs": 17,
+  "epochs_run": 27,
+  "fit_seconds": 5.1451565839815885,
+  "parameters": 19329,
+  "inputs": 20,
+  "config_sha256": "05319f3290882365855f33e9ed78851fc7514fe0ccf94c674220e8b0af0b362d",
+  "data_sha256": "3bf23a96f9b7f384ea769f57519a57a1ec7d819766d3519ac7464aefd9e74d33",
+  "validation": {
+    "mae_kt": 10.470659255981445,
+    "rmse_kt": 14.543471842795567,
+    "bias_kt": -0.515311062335968,
+    "r2_change": 0.3957749605178833
+  },
+  "model": "compact_pca80",
+  "seed": 42,
+  "retained_variance": 0.8095398755244267
+}

@@ -51,7 +51,8 @@
         "WP"
       ],
       "missing_dtl_sentinel_count": 0,
-      "provided_feature_nan_count": 0
+      "provided_feature_nan_count": 0,
+      "cleaned_feature_nan_count": 0
     },
     {
       "file": "NOAA_operational_vars_global_w_dvs24.csv",
@@ -71,7 +72,8 @@
         "AL"
       ],
       "missing_dtl_sentinel_count": 0,
-      "provided_feature_nan_count": 0
+      "provided_feature_nan_count": 0,
+      "cleaned_feature_nan_count": 0
     },
     {
       "file": "NOAA_operational_vars_global_wLabels_fill_na_Y2019.csv",
@@ -83,7 +85,8 @@
         "AL"
       ],
       "missing_dtl_sentinel_count": 0,
-      "provided_feature_nan_count": 0
+      "provided_feature_nan_count": 0,
+      "cleaned_feature_nan_count": 0
     },
     {
       "file": "NOAA_operational_vars_global_wLabels_fill_na_Y2020.csv",
@@ -96,7 +99,8 @@
         "AL"
       ],
       "missing_dtl_sentinel_count": 2,
-      "provided_feature_nan_count": 2
+      "provided_feature_nan_count": 0,
+      "cleaned_feature_nan_count": 2
     }
   ],
   "exact_operational_duplicates_removed": 1,

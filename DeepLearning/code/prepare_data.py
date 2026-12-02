@@ -38,12 +38,14 @@ def prepare():
         assert d.hour.mod(6).eq(0).all()
         assert not d['event_id'].duplicated().any(), f'Within-source duplicate: {path}'
         assert np.isfinite(d.dvs24).all()
+        provided_nan_count = int(d[features].isna().sum().sum())
         bad_dtl = d['DTL_t24'].eq(-999)
         d.loc[bad_dtl, 'DTL_t24'] = np.nan
         audits.append(dict(file=path.name, rows=len(d), years=sorted(d.year.unique().tolist()),
                            basins=sorted(d.basin.unique().tolist()),
                            missing_dtl_sentinel_count=int(bad_dtl.sum()),
-                           provided_feature_nan_count=int(d[features].isna().sum().sum())))
+                           provided_feature_nan_count=provided_nan_count,
+                           cleaned_feature_nan_count=int(d[features].isna().sum().sum())))
         frames.append(d)
     all_data = pd.concat(frames, ignore_index=True)
     # Reanalysis and operational versions are allowed within training, but
