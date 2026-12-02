@@ -23,3 +23,10 @@ Task3/data/raw/core_access_attempt.html
 !.env.example
 *.pem
 *.key
+
+# Deep-learning data and local execution artifacts
+DeepLearning/data/raw/
+DeepLearning/data/processed/
+DeepLearning/results/checkpoints/
+DeepLearning/.cache/
+tmp/

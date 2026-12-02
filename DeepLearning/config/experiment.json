@@ -1,0 +1,21 @@
+{
+  "protocol_version": "2026-12-01-v1",
+  "target": "dvs24",
+  "development_train_end": 2016,
+  "validation_years": [2017, 2018],
+  "refit_train_end": 2018,
+  "test_years": [2019, 2020],
+  "batch_size": 256,
+  "max_epochs": 80,
+  "patience": 10,
+  "min_delta_kt": 0.05,
+  "ridge_alphas": [1.0, 10.0, 100.0],
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261201,
+  "models": [
+    {"name": "paper_mlp", "representation": "raw", "width": 2048, "learning_rate": 0.0001, "seeds": [7]},
+    {"name": "compact_raw", "representation": "raw", "width": 128, "learning_rate": 0.001, "seeds": [7, 23, 42]},
+    {"name": "compact_pca3", "representation": "pca3", "width": 128, "learning_rate": 0.001, "seeds": [7, 23, 42]},
+    {"name": "compact_pca80", "representation": "pca80", "width": 128, "learning_rate": 0.001, "seeds": [7, 23, 42]}
+  ]
+}
