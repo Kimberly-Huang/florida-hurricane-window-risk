@@ -1,0 +1,37 @@
+{
+  "dataset_doi": "10.5281/zenodo.4784610",
+  "version": 1,
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "sources": [
+    {
+      "file": "data/raw/NOAA_reanalysis_vars_global_w_dvs24.csv",
+      "url": "https://zenodo.org/api/records/4784610/files/NOAA_reanalysis_vars_global_w_dvs24.csv/content",
+      "bytes": 277069160,
+      "archive_checksum": "md5:cab2987862e332605b5b5de0d319682b",
+      "sha256": "1047c8391ba41e80eb8db268b31ae0b747be2aaa7ab40396a87f5bac4218ee78"
+    },
+    {
+      "file": "data/raw/NOAA_operational_vars_global_w_dvs24.csv",
+      "url": "https://zenodo.org/api/records/4784610/files/NOAA_operational_vars_global_w_dvs24.csv/content",
+      "bytes": 20956188,
+      "archive_checksum": "md5:611548a0a6276210df845751a5006184",
+      "sha256": "03b34a8f07356b4a6ef4c9eb1dd7aa0aabd54cd90e169eb9eaf8406611c9b0d0"
+    },
+    {
+      "file": "data/raw/NOAA_operational_vars_global_wLabels_fill_na_Y2019.csv",
+      "url": "https://zenodo.org/api/records/4784610/files/NOAA_operational_vars_global_wLabels_fill_na_Y2019.csv/content",
+      "bytes": 3936832,
+      "archive_checksum": "md5:a9e2efc3d743b875de21de3b089bcee0",
+      "sha256": "369ff093002d5a38a228d1d6b9c54da44246635eb173b82e32ee198a6899a9ed"
+    },
+    {
+      "file": "data/raw/NOAA_operational_vars_global_wLabels_fill_na_Y2020.csv",
+      "url": "https://zenodo.org/api/records/4784610/files/NOAA_operational_vars_global_wLabels_fill_na_Y2020.csv/content",
+      "bytes": 6766163,
+      "archive_checksum": "md5:42f05a7e4813a73f11de9b537b8c47b9",
+      "sha256": "780e17abf5d032742bda2b2838014a78b3e5abe58f4256fff77ea7e94c1c77ef"
+    }
+  ]
+}

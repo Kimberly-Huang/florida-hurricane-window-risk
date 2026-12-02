@@ -1,3 +1,4 @@
 # Preserve source snapshots byte-for-byte, including original NOAA whitespace.
 Task2/data/raw/*.txt -text -whitespace
 Task3/data/raw/* -text -whitespace
+DeepLearning/references/upstream_* -text -whitespace

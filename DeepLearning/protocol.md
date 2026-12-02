@@ -47,3 +47,7 @@ The paper's Table 5 uses a matched operational-model subset. Without reproducing
 ## Publication and integrity
 
 Preserve source checksums, split manifests, fitted preprocessing, model checkpoints, training curves, prediction rows, runtime versions, and the configuration hash. Keep raw data and environments out of Git. Presentation and report must distinguish actual results from proposed extensions and prior coursework.
+
+## Pre-training data audit
+
+The supplied tables already contain filled feature values; the archive does not expose all upstream filling operations. Our preprocessing is fitted within the designated training split, but this cannot reverse upstream preparation. The 2020 file contains one exact copy of a July 2019 case also present in the 2019 file; it is counted once using its actual timestamp. Two 2020 `DTL_t24` values of -999 are invalid distance sentinels, converted to missing and filled from training means. The final test cohort has 1,348 unique initialization cases across 73 archived storm-identifier groups; it includes invest-numbered identifiers. This differs from the paper's 828-case homogeneous comparison.

@@ -22,9 +22,26 @@ See [config/experiment.json](config/experiment.json) for the specification recor
 | `poster/` | Course presentation material |
 | `report/` | Course summary report |
 
+## Reproduce
+
+From this directory, using Python 3.13 and `curl`:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python code/download_data.py
+python code/prepare_data.py
+python code/test_pipeline.py
+python code/train_models.py develop
+python code/train_models.py final
+```
+
+The download is approximately 309 MB. Training uses four CPU threads; a GPU is not required. Development choices are written to `results/selection_lock.json` before final fitting. Checkpoints and processed arrays are regenerated locally and excluded from Git. Completed training runs resume only when the configuration and processed-data hashes match.
+
 ## Status
 
-Protocol and source audit are in progress. No experimental performance claim has been made.
+Data preparation and split checks are complete. Model development is in progress; independent test performance has not yet been evaluated.
 
 ## Prior work and contributions
 

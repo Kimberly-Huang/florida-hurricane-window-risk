@@ -1,0 +1,5 @@
+split,rows,storms,start_year,end_year,reanalysis_rows,operational_rows
+train,56562,2661,1982,2016,54583,1979
+validation,793,42,2017,2018,0,793
+refit,58995,2794,1982,2018,56223,2772
+test,1348,73,2019,2020,0,1348

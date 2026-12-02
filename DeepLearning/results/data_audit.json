@@ -1,0 +1,113 @@
+{
+  "protocol_version": "2026-12-01-v1",
+  "source_audits": [
+    {
+      "file": "NOAA_reanalysis_vars_global_w_dvs24.csv",
+      "rows": 56223,
+      "years": [
+        1982.0,
+        1983.0,
+        1984.0,
+        1985.0,
+        1986.0,
+        1987.0,
+        1988.0,
+        1989.0,
+        1990.0,
+        1991.0,
+        1992.0,
+        1993.0,
+        1994.0,
+        1995.0,
+        1996.0,
+        1997.0,
+        1998.0,
+        1999.0,
+        2000.0,
+        2001.0,
+        2002.0,
+        2003.0,
+        2004.0,
+        2005.0,
+        2006.0,
+        2007.0,
+        2008.0,
+        2009.0,
+        2010.0,
+        2011.0,
+        2012.0,
+        2013.0,
+        2014.0,
+        2015.0,
+        2016.0,
+        2017.0
+      ],
+      "basins": [
+        "AL",
+        "CP",
+        "EP",
+        "IO",
+        "SH",
+        "WP"
+      ],
+      "missing_dtl_sentinel_count": 0,
+      "provided_feature_nan_count": 0
+    },
+    {
+      "file": "NOAA_operational_vars_global_w_dvs24.csv",
+      "rows": 2772,
+      "years": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "basins": [
+        "AL"
+      ],
+      "missing_dtl_sentinel_count": 0,
+      "provided_feature_nan_count": 0
+    },
+    {
+      "file": "NOAA_operational_vars_global_wLabels_fill_na_Y2019.csv",
+      "rows": 501,
+      "years": [
+        2019
+      ],
+      "basins": [
+        "AL"
+      ],
+      "missing_dtl_sentinel_count": 0,
+      "provided_feature_nan_count": 0
+    },
+    {
+      "file": "NOAA_operational_vars_global_wLabels_fill_na_Y2020.csv",
+      "rows": 848,
+      "years": [
+        2019,
+        2020
+      ],
+      "basins": [
+        "AL"
+      ],
+      "missing_dtl_sentinel_count": 2,
+      "provided_feature_nan_count": 2
+    }
+  ],
+  "exact_operational_duplicates_removed": 1,
+  "cleaned_test_rows": 1348,
+  "year_counts": {
+    "2019.0": 501,
+    "2020.0": 847
+  },
+  "split_overlap_checks_passed": true,
+  "source_preprocessing": "All feature columns were already filled in the archived tables; upstream filling cannot be reversed. Our only explicit sentinel conversion is DTL_t24=-999 to NaN.",
+  "cohort": "All unique archived Atlantic operational test cases, including invest-numbered identifiers; not the paper matched 828-case subset.",
+  "target_units": "knots; supplied dvs24 values retained without rounding",
+  "split_npz_sha256": "3bf23a96f9b7f384ea769f57519a57a1ec7d819766d3519ac7464aefd9e74d33"
+}
