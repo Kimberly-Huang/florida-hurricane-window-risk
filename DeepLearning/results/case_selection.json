@@ -1,0 +1,7 @@
+{
+  "rule": "Median and maximum main-model storm MAE among archived IDs with >=8 cases.",
+  "cases": {
+    "median_error": "AL:AL982019:2019",
+    "largest_error": "AL:AL262020:2020"
+  }
+}

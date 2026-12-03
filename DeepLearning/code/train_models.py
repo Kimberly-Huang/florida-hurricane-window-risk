@@ -63,7 +63,8 @@ def make_model(inputs, width):
 def metrics(y, pred):
     return dict(mae_kt=float(mean_absolute_error(y, pred)),
                 rmse_kt=float(np.sqrt(mean_squared_error(y, pred))),
-                bias_kt=float(np.mean(pred-y)), r2_change=float(r2_score(y, pred)))
+                bias_kt=float(np.mean(pred-y)),
+                r2_change=float(r2_score(y, pred)) if len(y) >= 2 else float('nan'))
 
 
 def predict(model, X):
