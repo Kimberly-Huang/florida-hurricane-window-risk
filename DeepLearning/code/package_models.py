@@ -22,8 +22,8 @@ def main():
             info=zipfile.ZipInfo(name,date_time=(2026,12,1,0,0,0)); info.compress_type=zipfile.ZIP_DEFLATED
             z.writestr(info,data)
             records.append(dict(path=name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
-    manifest=dict(release='v1.0.0',
-        url='https://github.com/Kimberly-Huang/hurricane-intensity-deep-learning/releases/download/v1.0.0/model_bundle.zip',
+    manifest=dict(release='dl-v1.0.0',
+        url='https://github.com/Kimberly-Huang/florida-hurricane-window-risk/releases/download/dl-v1.0.0/model_bundle.zip',
         bytes=bundle.stat().st_size,sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(),files=records,
         attribution='Derived data: Xu et al. (2021), Zenodo 10.5281/zenodo.4784610, CC BY 4.0. New model implementation: MIT.',
         purpose='Recorded final models and processed arrays; no development checkpoints or raw source tables.')

@@ -1,6 +1,6 @@
 {
-  "release": "v1.0.0",
-  "url": "https://github.com/Kimberly-Huang/hurricane-intensity-deep-learning/releases/download/v1.0.0/model_bundle.zip",
+  "release": "dl-v1.0.0",
+  "url": "https://github.com/Kimberly-Huang/florida-hurricane-window-risk/releases/download/dl-v1.0.0/model_bundle.zip",
   "bytes": 37998926,
   "sha256": "886ac5e044bd4fa008a2a8b09ccba24fe0c17d6188f11fdcdf835377455f185b",
   "files": [

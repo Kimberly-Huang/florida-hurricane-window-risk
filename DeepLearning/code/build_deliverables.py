@@ -19,7 +19,7 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT/'results'
 NAVY, TEAL, GRAY = '#142f43', '#087f8c', '#526a7a'
-PUBLIC_URL = 'https://github.com/Kimberly-Huang/hurricane-intensity-deep-learning'
+PUBLIC_URL = 'https://github.com/Kimberly-Huang/florida-hurricane-window-risk'
 
 
 def register_fonts():
@@ -243,7 +243,7 @@ def poster(scores, paired, resources, ri):
     c.setFillColor(colors.HexColor(GRAY)); c.setFont('Sans',24)
     c.drawString(66,123,'[1] Xu et al. (2021), Weather and Forecasting, 36, 1453-1470. doi:10.1175/WAF-D-20-0104.1')
     c.drawString(66,87,'[2] Xu et al., supporting data, Zenodo v1. doi:10.5281/zenodo.4784610. Tools: PyTorch, scikit-learn, NumPy, pandas, Matplotlib.')
-    c.setFont('SansBold',24); c.drawString(66,43,'Code, data instructions, results, report, and demo: github.com/Kimberly-Huang/hurricane-intensity-deep-learning')
+    c.setFont('SansBold',24); c.drawString(66,43,'Code, data instructions, results, report, and demo: github.com/Kimberly-Huang/florida-hurricane-window-risk')
     c.showPage(); c.save()
     return out
 

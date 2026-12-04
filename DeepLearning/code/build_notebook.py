@@ -76,7 +76,7 @@ def main():
        'test additional independent seasons, and compare target-aware compression. '
        'No 2026 Florida landfall probability or emergency spending threshold is inferred from this regression experiment.')
     md('## 8. Reproduction and demonstration\n\n'
-       'From the repository root, after installing `requirements.txt`:\n\n'
+       'From the `DeepLearning/` project directory, after installing `requirements.txt`:\n\n'
        '```bash\npython code/download_data.py\npython code/prepare_data.py\n'
        'python -m unittest discover -s code -p "test_*.py"\n'
        'python code/train_models.py develop\npython code/train_models.py final\n'

@@ -51,7 +51,7 @@ PyTorch replaces Keras. Batch size 256, a maximum 80-epoch development budget, a
 
 ## Reproduce from source
 
-Python **3.13** and `curl` are required. From the repository root:
+Python **3.13** and `curl` are required. Run these commands inside `DeepLearning/`:
 
 ```bash
 python3 -m venv .venv
