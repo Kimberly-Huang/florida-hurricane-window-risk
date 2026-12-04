@@ -118,7 +118,7 @@ def report(scores, paired, resources, ri):
       'models average three seeds. Architecture is reproduced, but tuning, framework, and cohort differ from the paper.')
     p('<b>Evaluation.</b> MAE is primary; RMSE and signed bias supplement it. Paired percentile bootstrap intervals resample '
       '73 archived storm-ID groups 5,000 times, weighting cases within each draw. These intervals condition on fitted models and '
-      'two seasons. Invest IDs may split one physical storm across groups; this limits the independence approximation. '
+      'two seasons. Invest IDs can be reused across disturbances or change when a storm is named; physical-storm independence is approximate. '
       'The raw-feature compact ensemble is designated as the main model before evaluation.')
     h('4. Results and Analysis')
     labels={'persistence':'Persistence','ridge':'Ridge','paper_mlp':'Paper-width MLP','compact_raw':'Compact: raw',
@@ -141,7 +141,7 @@ def report(scores, paired, resources, ri):
       f'versus {int(resources.loc["paper_mlp","parameters_per_member"]):,} at paper width; ensemble totals are reported separately.')
     p(f'Rapid intensification (observed change at least 30 kt) includes {int(rapid.ri_cases)} test cases. The main model has '
       f'{rapid.ri_mae_kt:.2f} kt MAE and {100*rapid.recall:.1f}% threshold recall on these cases. '
-      'The error plots examine extreme-change bias; the case study includes both median and maximum storm error among IDs '
+      'The error plots examine extreme-change bias; the case study includes both median and maximum storm error among non-invest IDs '
       'with at least eight initializations. Average accuracy alone does not establish reliability for rare severe changes.')
     story.append(FrameBreak())
     h('5. Reflections')
@@ -232,7 +232,7 @@ def poster(scores, paired, resources, ri):
     y=section('Reproduction boundaries',x3,y-15)
     y=block(f'Published MLP: 8.22 kt MAE on 828 matched cases.<br/>Our paper-width MLP: {scores.loc["paper_mlp","mae_kt"]:.2f} kt on 1,348 archive cases.',x3,y,28)
     y=block('These cohorts are not directly comparable. PyTorch, batch size, stopping rules, and validation design also differ. This is an architectural reimplementation with a new controlled experiment.',x3,y,26)
-    y=block('Only two test seasons are available. Upstream data filling cannot be reversed. Invest IDs can divide one physical storm into multiple bootstrap groups.',x3,y,25)
+    y=block('Only two seasons are tested. Upstream filling is inherited. Invest IDs can be reused or change when a storm is named; group independence is approximate.',x3,y,25)
     y=section('Conclusion and demonstration',x3,y-14)
     pca_worse=scores.loc['compact_pca80','mae_kt']>main.mae_kt
     y=block('Compact networks can be evaluated on the same historical forecast cases as a paper-scale MLP. '

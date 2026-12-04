@@ -84,18 +84,19 @@ def main():
                                **metrics(part.dvs24.values, part.compact_raw.values)))
     per_storm = pd.DataFrame(storm_rows).sort_values(['mae_kt', 'storm_id'])
     per_storm.to_csv(RESULTS/'storm_errors.csv', index=False)
-    eligible = per_storm.query('cases >= 8')
+    storm_numbers = per_storm.storm_id.str.extract(r'^AL:AL(\d{2})', expand=False).astype(int)
+    eligible = per_storm[(per_storm.cases >= 8) & (storm_numbers < 80)]
     # Select one typical and one high-error case without hiding the selection rule.
     cases = {'median_error': eligible.iloc[len(eligible)//2].storm_id,
              'largest_error': eligible.iloc[-1].storm_id}
     (RESULTS/'case_selection.json').write_text(json.dumps(
-        dict(rule='Median and maximum main-model storm MAE among archived IDs with >=8 cases.', cases=cases), indent=2))
+        dict(rule='Median and maximum main-model storm MAE among non-invest Atlantic IDs (number <80) with >=8 cases.', cases=cases), indent=2))
     (RESULTS/'uncertainty_method.json').write_text(json.dumps(dict(
         repetitions=CFG['bootstrap_repetitions'], seed=CFG['bootstrap_seed'],
         units='Archived basin:name:year groups, including invest IDs',
         interval='Pointwise percentile 95% cluster-bootstrap interval',
         estimator='MAE over all initialization cases in sampled groups; paired draws across models',
-        limitations='Conditions on fitted models and two test seasons; not predictive intervals. Invest and named IDs may describe phases of one physical storm. No multiple-comparison adjustment.'), indent=2))
+        limitations='Conditions on fitted models and two test seasons; not predictive intervals. Invest IDs can be reused for distinct disturbances, and invest/named IDs can split one physical storm. No multiple-comparison adjustment.'), indent=2))
 
     plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False,
                          'axes.labelcolor': '#26394c', 'text.color': '#26394c'})
@@ -146,17 +147,23 @@ def main():
                 title='Accuracy and ensemble size')
     fig.tight_layout(); savefig(fig, 'learning_and_size')
 
-    fig, axes = plt.subplots(2, 1, figsize=(10, 6.6))
+    import matplotlib.dates as mdates
+    fig, axes = plt.subplots(2, 1, figsize=(10, 6.6), layout='constrained')
     for ax, (label, storm) in zip(axes, cases.items()):
         part = d[d.storm_id == storm].sort_values('time')
-        dates = pd.to_datetime(part.time)
-        ax.plot(dates, part.dvs24, color='#26394c', marker='o', ms=3, label='Observed change')
-        ax.plot(dates, part.compact_raw, color='#087f8c', marker='o', ms=3, label='Predicted change')
+        dates = pd.DatetimeIndex(pd.to_datetime(part.time))
+        grid = pd.date_range(dates.min(), dates.max(), freq='6h')
+        observed = pd.Series(part.dvs24.to_numpy(), index=dates).reindex(grid)
+        predicted = pd.Series(part.compact_raw.to_numpy(), index=dates).reindex(grid)
+        ax.plot(grid, observed, color='#26394c', marker='o', ms=3, label='Observed change')
+        ax.plot(grid, predicted, color='#087f8c', marker='o', ms=3, label='Predicted change')
         ax.axhline(0, color='#bdc6ce', lw=.8)
         ax.set_title(f'{label.replace("_", " ").title()}: {storm} ({len(part)} cases)', loc='left')
-        ax.set_ylabel('24-hour change (kt)'); ax.legend(loc='upper left', fontsize=8, frameon=False)
-    axes[-1].set_xlabel('Forecast initialization time (UTC)')
-    fig.autofmt_xdate(); fig.tight_layout(); savefig(fig, 'case_studies')
+        ax.set_ylabel('24-hour change (kt)'); ax.legend(loc='best', fontsize=8, frameon=False)
+        ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=3, maxticks=6))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %d'))
+        ax.set_xlabel('Forecast initialization date (UTC); gaps indicate missing cases')
+    savefig(fig, 'case_studies')
     print(summary.to_string(index=False))
 
 

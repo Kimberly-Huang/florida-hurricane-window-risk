@@ -27,7 +27,7 @@ Compact results average three seeds. The main raw-feature ensemble improves on r
 
 ![Independent test errors](results/figures/test_mae.png)
 
-Intervals use 5,000 resamples of 73 archived storm-ID groups. They condition on fitted models and two test seasons; invest identifiers may divide one physical storm into multiple groups. Main-model rapid-intensification recall is only **12 of 53 cases (22.6%)**. See [paired comparisons](results/paired_comparisons.csv), [year and seed metrics](results/test_metrics.csv), and [error analysis](results/figures/error_analysis.png).
+Intervals use 5,000 resamples of 73 archived storm-ID groups. They condition on fitted models and two test seasons; invest IDs can be reused for different disturbances or change when a storm is named, so groups do not exactly represent independent physical storms. Main-model rapid-intensification recall is only **12 of 53 cases (22.6%)**. See [paired comparisons](results/paired_comparisons.csv), [year and seed metrics](results/test_metrics.csv), and [error analysis](results/figures/error_analysis.png).
 
 ## Reimplementation and extension
 

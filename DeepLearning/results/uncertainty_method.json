@@ -4,5 +4,5 @@
   "units": "Archived basin:name:year groups, including invest IDs",
   "interval": "Pointwise percentile 95% cluster-bootstrap interval",
   "estimator": "MAE over all initialization cases in sampled groups; paired draws across models",
-  "limitations": "Conditions on fitted models and two test seasons; not predictive intervals. Invest and named IDs may describe phases of one physical storm. No multiple-comparison adjustment."
+  "limitations": "Conditions on fitted models and two test seasons; not predictive intervals. Invest IDs can be reused for distinct disturbances, and invest/named IDs can split one physical storm. No multiple-comparison adjustment."
 }

@@ -1,7 +1,7 @@
 {
-  "rule": "Median and maximum main-model storm MAE among archived IDs with >=8 cases.",
+  "rule": "Median and maximum main-model storm MAE among non-invest Atlantic IDs (number <80) with >=8 cases.",
   "cases": {
-    "median_error": "AL:AL982019:2019",
+    "median_error": "AL:AL142020:2020",
     "largest_error": "AL:AL262020:2020"
   }
 }

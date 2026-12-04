@@ -15,7 +15,7 @@
 
 From `DeepLearning/`, run `python code/demo.py --check`, then `python code/demo.py`. Open `http://127.0.0.1:8766`. Keep the executed notebook and PDF available as offline evidence. The demo needs no network after dependencies and weights are installed.
 
-The selected median-error case is `AL:AL982019:2019`; the highest-error case is `AL:AL262020:2020`, among IDs with at least eight initializations. These are archive identifiers, not a count of independent named storms.
+The selected median-error case is `AL:AL142020:2020`; the highest-error case is `AL:AL262020:2020`, among non-invest Atlantic IDs with at least eight initializations. These are archive identifiers, not a count of independent named storms.
 
 ## Questions to prepare for
 

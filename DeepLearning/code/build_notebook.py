@@ -49,7 +49,7 @@ def main():
     md('## 4. Independent test results\n\n'
        'MAE is the primary metric. Confidence intervals resample whole archived storm-ID groups 5,000 times. '
        'They describe sampling uncertainty conditional on the fitted models and these two seasons; '
-       'they are not prediction intervals or operational risk probabilities.')
+       'they are not prediction intervals or operational risk probabilities. Invest IDs can be reused or change when a system is named, so these groups are only an approximation to physical storms.')
     code("display(pd.read_csv(R / 'comparison.csv'))\ndisplay(Image(filename=str(R / 'figures/test_mae.png')))\n"
          "scores = pd.read_csv(R / 'test_metrics.csv')\n"
          "display(scores[scores.model.isin(models)][['period','model','rows','mae_kt','rmse_kt','bias_kt']])")
@@ -62,7 +62,7 @@ def main():
     md('## 6. Error analysis\n\n'
        'Rapid intensification is defined here as observed wind change of at least 30 kt in 24 hours. '
        'Thresholding a regression estimate is not a calibrated event-probability model. '
-       'Case examples are chosen by a fixed, disclosed rule: median and highest storm MAE among archived IDs with at least eight initializations.')
+       'Case examples are chosen by a fixed, disclosed rule: median and highest storm MAE among non-invest Atlantic IDs (number below 80) with at least eight initializations.')
     code("display(pd.read_csv(R / 'rapid_intensification.csv'))\n"
          "display(Image(filename=str(R / 'figures/error_analysis.png')))\n"
          "print(json.loads((R / 'case_selection.json').read_text())['rule'])\n"
