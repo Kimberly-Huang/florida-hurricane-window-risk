@@ -1,30 +1,57 @@
 # Hurricane Intensity Forecasting with Deep Learning
 
-Reimplementation of the 24-hour tropical-cyclone intensity-change model in Xu et al. (2021), with a controlled study of PCA input compression. Prepared for STAT UN3108: Applied Deep Learning and AI, Fall 2026.
+**Kimberly Huang · Columbia University · STAT UN3108: Applied Deep Learning and AI · Fall 2026**
 
-**Target:** maximum sustained wind change in knots over the next 24 hours for an existing tropical cyclone. This is a retrospective intensity-forecasting experiment, not a Florida landfall probability forecast.
+A reimplementation of the 24-hour intensity experiment in Xu et al. (2021), with a controlled study of PCA input compression. The target is the change in maximum sustained wind, in knots, for an existing cyclone. This is a historical forecasting experiment, not a Florida landfall probability model.
+
+**Start here:** [executed notebook](code/Forecasting_experiments.ipynb) · [two-page report](report/huang_hurricane_intensity_2page_report.pdf) · [research poster](poster/huang_hurricane_intensity_poster.pdf)
 
 ## Chosen result
 
-Xu et al., *Deep Learning Experiments for Tropical Cyclone Intensity Forecasts*, Weather and Forecasting, DOI [10.1175/WAF-D-20-0104.1](https://doi.org/10.1175/WAF-D-20-0104.1). Figure 2 and Table 5 evaluate 24-hour intensity predictions, including independent Atlantic tests in 2019–2020. The published MLP MAE of 8.22 kt and RMSE of 11.07 kt refer to a homogeneous 828-case operational-model comparison subset, not necessarily all available test rows.
+Xu et al., *Deep Learning Experiments for Tropical Cyclone Intensity Forecasts*, [Weather and Forecasting, 2021](https://doi.org/10.1175/WAF-D-20-0104.1), use an MLP with SHIPS predictors. This project investigates their independent 2019–2020 experiment in Figure 2 and Table 5.
 
-## Experiment
+The paper reports **8.22 kt MAE / 11.07 kt RMSE on 828 matched operational-comparison cases**. Our evaluation uses **1,348 unique archived cases**. These cohorts differ; the paper's scores are reference values, not a direct head-to-head comparison. The original LOYO sweep and synthetic-track experiment are outside scope.
 
-See [config/experiment.json](config/experiment.json) for the specification recorded before model fitting and [protocol.md](protocol.md) for evaluation and reproduction boundaries. The author feature list, architecture, and source-data provenance are retained. Framework, validation, and compute-budget changes are documented.
+## Results
 
-| Directory | Contents |
+| Model | Inputs | Test MAE, kt | Test RMSE, kt |
+|---|---:|---:|---:|
+| Persistence | — | 10.54 | 16.44 |
+| Ridge regression | 121 | 9.65 | 13.61 |
+| Paper-width MLP, one seed | 121 | 7.94 | 10.79 |
+| **Compact MLP, raw inputs** | **121** | **7.74** | **10.87** |
+| Compact MLP, three PCs | 3 | 11.04 | 16.49 |
+| Compact MLP, 80% variance PCA | 20 | 9.65 | 14.33 |
+
+Compact results average three seeds. The main raw-feature ensemble improves on ridge by **1.92 kt MAE**, with a paired 95% interval of **1.34–2.54 kt** for the reduction. Its 0.20 kt advantage over paper width is not clearly resolved by the paired interval. PCA compression increases error under the registered architecture and training budget.
+
+![Independent test errors](results/figures/test_mae.png)
+
+Intervals use 5,000 resamples of 73 archived storm-ID groups. They condition on fitted models and two test seasons; invest identifiers may divide one physical storm into multiple groups. Main-model rapid-intensification recall is only **12 of 53 cases (22.6%)**. See [paired comparisons](results/paired_comparisons.csv), [year and seed metrics](results/test_metrics.csv), and [error analysis](results/figures/error_analysis.png).
+
+## Reimplementation and extension
+
+The paper-width network is `121 → 2048 sigmoid → 2048 ReLU → 1 linear output`, trained with Adam and MAE loss. Compact networks use 128 units per hidden layer. Raw, three-PC, and 80%-variance PCA variants share the compact architecture, learning rate, and seeds. Each raw compact member has **32,257 parameters**, versus **4,448,257** at paper width; its ensemble totals **96,771** parameters.
+
+Development training ends in 2016; operational 2017–2018 cases select ridge alpha and epochs. Final models refit through 2018 before independent 2019–2020 evaluation. Imputation, scaling, and PCA are fitted only on the respective training split. The author tables were already filled upstream, which this pipeline cannot reverse.
+
+PyTorch replaces Keras. Batch size 256, a maximum 80-epoch development budget, and fixed temporal validation are documented adaptations. One duplicate is removed and two invalid distance values are imputed. Source features and code are pinned. See the [pre-fitting protocol](protocol.md) and [selection lock](results/selection_lock.json).
+
+## Repository contents
+
+| Path | Purpose |
 |---|---|
-| `code/` | Data acquisition, preparation, model fitting, evaluation, and checks |
-| `config/` | Frozen model and evaluation settings |
-| `data/` | Download instructions and source manifest; raw tables are excluded from Git |
-| `results/` | Data audits, training histories, predictions, metrics, and figures |
-| `references/` | Attributed upstream source snapshots and license |
-| `poster/` | Course presentation material |
-| `report/` | Course summary report |
+| `code/` | Data preparation, training, evaluation, tests, notebook, and demo |
+| `config/` | Registered settings and the 121 source features |
+| `data/` | Download instructions and verified source manifest |
+| `results/` | Predictions, tables, figures, training records, and audits |
+| `poster/` | 36 × 24-inch PDF and ten-minute presentation guide |
+| `report/` | Two-page PDF summary |
+| `references/` | Pinned upstream code, license, and dataset metadata |
 
-## Reproduce
+## Reproduce from source
 
-From this directory, using Python 3.13 and `curl`:
+Python **3.13** and `curl` are required. From the repository root:
 
 ```bash
 python3 -m venv .venv
@@ -32,25 +59,47 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python code/download_data.py
 python code/prepare_data.py
-python code/test_pipeline.py
+python -m unittest discover -s code -p 'test_*.py'
 python code/train_models.py develop
 python code/train_models.py final
+python code/evaluate.py
+python code/demo.py --check
 ```
 
-The download is approximately 309 MB. Training uses four CPU threads; a GPU is not required. Development choices are written to `results/selection_lock.json` before final fitting. Checkpoints and processed arrays are regenerated locally and excluded from Git. Completed training runs resume only when the configuration and processed-data hashes match.
+Downloads total approximately **309 MB**. The recorded run used four CPU training threads and no GPU. Neural-network fitting across development and refitting took approximately 16 minutes; allow additional time for downloads and setup. Versions are pinned in [requirements.txt](requirements.txt) and recorded in [runtime.json](results/runtime.json). Hardware/library differences can change numerical results and timing.
 
-## Status
+Completed runs resume only when configuration and processed-data hashes match. Use a separate checkout for a changed experiment; do not overwrite this evaluation and present it as untouched test evidence. Expected outputs include six model comparisons, seed/year metrics, per-case predictions, uncertainty intervals, and four figure sets.
 
-Data preparation and split checks are complete. Model development is in progress; independent test performance has not yet been evaluated.
+The notebook reads committed results and can be reviewed without retraining. Regenerate it with `python code/build_notebook.py`. Regenerate the course PDFs with:
 
-## Prior work and contributions
+```bash
+python -m pip install -r requirements-deliverables.txt
+python code/build_deliverables.py
+```
 
-The parent repository contains an earlier hurricane-window risk project. Its regional context and PCA implementation motivated this extension. Its 44 annual September records and rare-event probability are not used as training cases or labels here. This coursework adds storm-level data preparation, neural-network reimplementation, compression experiments, and independent-year evaluation. Contributions will be recorded in ordinary Git commits under the actual contributor identities.
+## Local demo
 
-## Sources and licensing
+After training, run `python code/demo.py` and open **http://127.0.0.1:8766**. Select an archived storm and time, then run a forecast. The server performs actual network forward passes before returning the observed outcome for comparison. It binds locally; use `--port 8767` if needed.
 
-- [Author repository](https://github.com/DOE-ICoM/tropicalcyclone_MLP), pinned at `73800596fc824c6d3f150fc41af0bdb7b9c3a7dc`.
-- [Supporting dataset](https://doi.org/10.5281/zenodo.4784610), version 1.
-- The new implementation is MIT licensed. Upstream source snapshots retain their BSD-2-Clause notice in `references/upstream_LICENSE`. Dataset reuse follows its own published terms.
+For inference without retraining, download the verified processed arrays and final weights from the release:
 
-This course directory is currently versioned in the existing private project repository. The course requires a public final repository; publication and contributor details remain delivery tasks.
+```bash
+python code/fetch_demo_bundle.py
+python code/demo.py --check
+python code/demo.py
+```
+
+This historical demo provides no live-weather forecast, calibrated landfall probability, or emergency-management action threshold.
+
+## Conclusion
+
+A compact MLP learns useful intensity-change relationships on the held-out archive with far fewer parameters than the paper-width network. PCA retains predictor variance but loses forecast accuracy in this experiment. Average error and rare-event performance must be assessed separately. Future work should match the original cohort, reconcile storm identities, and test additional independent seasons under a new protocol.
+
+## References and acknowledgements
+
+- W. Xu, K. Balaguru, A. August, N. Lalo, N. Hodas, M. DeMaria, and D. Judi (2021). *Deep Learning Experiments for Tropical Cyclone Intensity Forecasts*. Weather and Forecasting, 36, 1453–1470. [DOI](https://doi.org/10.1175/WAF-D-20-0104.1).
+- Xu et al. (2021), supporting dataset, version 1. [Zenodo DOI](https://doi.org/10.5281/zenodo.4784610), **CC BY 4.0**. Derived arrays and prediction tables retain this attribution.
+- [Author code](https://github.com/DOE-ICoM/tropicalcyclone_MLP), pinned at `73800596fc824c6d3f150fc41af0bdb7b9c3a7dc`, **BSD-2-Clause**. Notice retained in `references/upstream_LICENSE`.
+- Software: [PyTorch](https://pytorch.org/docs/), [scikit-learn](https://scikit-learn.org/stable/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SciPy](https://scipy.org/), [Matplotlib](https://matplotlib.org/), [Jupyter](https://jupyter.org/), [Python](https://www.python.org/), [ReportLab](https://www.reportlab.com/), and [pypdf](https://pypdf.readthedocs.io/). Versions are pinned in the requirement files.
+
+Prepared as an individual Applied Deep Learning and AI course project. Earlier Florida hurricane-window coursework motivated the PCA question; its 44 annual records and risk estimates are not inputs or labels here. New work comprises the storm-level reimplementation, compression experiment, independent evaluation, and reproducible demonstration. OpenAI Codex assisted with implementation, experiment execution, and documentation. New code is MIT licensed; upstream code and data retain their own licenses.

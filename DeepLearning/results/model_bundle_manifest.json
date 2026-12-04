@@ -1,0 +1,105 @@
+{
+  "release": "v1.0.0",
+  "url": "https://github.com/Kimberly-Huang/hurricane-intensity-deep-learning/releases/download/v1.0.0/model_bundle.zip",
+  "bytes": 37998926,
+  "sha256": "886ac5e044bd4fa008a2a8b09ccba24fe0c17d6188f11fdcdf835377455f185b",
+  "files": [
+    {
+      "path": "data/processed/refit_metadata.csv",
+      "bytes": 10584182,
+      "sha256": "687117c2f76e84e4ff1d9f56dba6a32037f27855e7152438b57d6addf37e2e34"
+    },
+    {
+      "path": "data/processed/splits.npz",
+      "bytes": 18705642,
+      "sha256": "3bf23a96f9b7f384ea769f57519a57a1ec7d819766d3519ac7464aefd9e74d33"
+    },
+    {
+      "path": "data/processed/test_metadata.csv",
+      "bytes": 244959,
+      "sha256": "2dc21d9f8691058f4fe516abbd559792b79033b9d45e088180d678fd291741bb"
+    },
+    {
+      "path": "data/processed/train_metadata.csv",
+      "bytes": 10143923,
+      "sha256": "7682ed65daf8894b4881bc27fefdf3074a23ee3964d647dc0f2a62d8280cae8a"
+    },
+    {
+      "path": "data/processed/validation_metadata.csv",
+      "bytes": 147740,
+      "sha256": "8cc4dc0b2ab60ef6efd4e6d281d947b1d90aadeabfb05f16d71a14b4b52f402e"
+    },
+    {
+      "path": "results/checkpoints/final_compact_pca3_seed23.pt",
+      "bytes": 71917,
+      "sha256": "032ae99d578599376923575827e54c4f7891303520f2391c0a0262487ef72403"
+    },
+    {
+      "path": "results/checkpoints/final_compact_pca3_seed42.pt",
+      "bytes": 71917,
+      "sha256": "769e782cf9ba11e804273050f0109d8149a891a32e27f8e81e25e2a044e9c83d"
+    },
+    {
+      "path": "results/checkpoints/final_compact_pca3_seed7.pt",
+      "bytes": 71905,
+      "sha256": "9066a208dfdb9a92fb0f06eeb9b884a7fdd583877b3643e2731ad89c71dde1fc"
+    },
+    {
+      "path": "results/checkpoints/final_compact_pca80_seed23.pt",
+      "bytes": 80633,
+      "sha256": "ec6daa7062f7a24c60dd35c87cc112def6815a2daaaadcc0fb8ee55e72672a99"
+    },
+    {
+      "path": "results/checkpoints/final_compact_pca80_seed42.pt",
+      "bytes": 80633,
+      "sha256": "f749ab1d291587eb75c4ee5cdfb32128ddfa9db19a7f7f41cc630e3fdab191a0"
+    },
+    {
+      "path": "results/checkpoints/final_compact_pca80_seed7.pt",
+      "bytes": 80621,
+      "sha256": "acb14024180e8c517f97a32784e8e8594034600a0748e9754d929fe135be80ad"
+    },
+    {
+      "path": "results/checkpoints/final_compact_raw_seed23.pt",
+      "bytes": 132321,
+      "sha256": "30fef4af8ce934245e3dd5bbbb0dd8232794b1de489384371214ef6f2140e986"
+    },
+    {
+      "path": "results/checkpoints/final_compact_raw_seed42.pt",
+      "bytes": 132321,
+      "sha256": "1edd4f16c685885738fd53ca409446a960328f9ed24fd8f6140349e6e3a44234"
+    },
+    {
+      "path": "results/checkpoints/final_compact_raw_seed7.pt",
+      "bytes": 132309,
+      "sha256": "7cfa48181b525cb245782066f640b281f895b04d015127f2c027076cf6a38b86"
+    },
+    {
+      "path": "results/checkpoints/final_paper_mlp_seed7.pt",
+      "bytes": 17796221,
+      "sha256": "f52e6fd50f4dcaccde3828fcc37f39023b81bbe763c0a1dbd027af3507c71733"
+    },
+    {
+      "path": "results/checkpoints/final_pca3_preprocessing.npz",
+      "bytes": 6808,
+      "sha256": "3cff593f80fdc2eb65a24d1d2db5c240d6997f0da0e94ba64363cc33c6556d3b"
+    },
+    {
+      "path": "results/checkpoints/final_pca80_preprocessing.npz",
+      "bytes": 23264,
+      "sha256": "bf22f59d609f880dbc2f438dabf41ed49d04187013e751c2be5c7b465421a73f"
+    },
+    {
+      "path": "results/checkpoints/final_raw_preprocessing.npz",
+      "bytes": 121032,
+      "sha256": "68912dd944ee6f2d82c5db7941bef1e0e4d4fa073ba03dfeef107f4c0aac2b47"
+    },
+    {
+      "path": "results/checkpoints/ridge.npz",
+      "bytes": 1000,
+      "sha256": "88dc383d962757be79d0e37a21b28c11a1195e47c7218f7aa3dcebec5204cbcf"
+    }
+  ],
+  "attribution": "Derived data: Xu et al. (2021), Zenodo 10.5281/zenodo.4784610, CC BY 4.0. New model implementation: MIT.",
+  "purpose": "Recorded final models and processed arrays; no development checkpoints or raw source tables."
+}

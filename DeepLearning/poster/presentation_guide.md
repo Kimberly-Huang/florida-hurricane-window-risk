@@ -1,0 +1,27 @@
+# Ten-minute presentation guide
+
+| Time | Content |
+|---|---|
+| 0:00–1:00 | Define 24-hour wind change. Introduce Xu et al. and the independent-season result investigated. |
+| 1:00–2:30 | Explain the 121 predictors, temporal splits, and operational test inputs. |
+| 2:30–4:00 | Describe the network, MAE loss, validation selection, and controlled PCA variants. |
+| 4:00–6:00 | Read test errors and paired intervals. Explain why 7.74 versus 7.94 kt is not a clear architecture advantage. |
+| 6:00–7:00 | Interpret the PCA result and rapid-intensification failures. |
+| 7:00–8:30 | Run an archived forecast, reveal its observation, and include a high-error example. |
+| 8:30–9:30 | Explain cohort mismatch, upstream filling, and storm-ID limitations; describe the next experiment. |
+| 9:30–10:00 | State the conclusion and allow a short question. |
+
+## Demo preparation
+
+Run `python code/demo.py --check`, then `python code/demo.py`. Open `http://127.0.0.1:8766`. Keep the executed notebook and PDF available as offline evidence. The demo needs no network after dependencies and weights are installed.
+
+The selected median-error case is `AL:AL982019:2019`; the highest-error case is `AL:AL262020:2020`, among IDs with at least eight initializations. These are archive identifiers, not a count of independent named storms.
+
+## Questions to prepare for
+
+- **Why PCA?** To test whether unsupervised compression preserves target-relevant information; explained variance is not forecast skill.
+- **Why no random row split?** Nearby initializations are related. Years and storm identifiers must not cross evaluation boundaries.
+- **Did this beat the paper?** No direct claim is possible: 828 matched cases in the paper versus 1,348 archive cases here.
+- **Why a compact network?** To test accuracy at far lower parameter count, while acknowledging three ensemble members versus one paper-width run.
+- **Can it trigger emergency spending?** No. Historical intensity regression is not a calibrated landfall probability or decision-cost model.
+- **What comes next?** Match the comparison cohort, reconcile storm aliases, and test more seasons or target-aware compression under a fresh protocol.

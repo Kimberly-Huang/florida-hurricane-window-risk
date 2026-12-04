@@ -122,7 +122,10 @@ def main():
     means = grouped.error.mean(); counts = grouped.size()
     axes[1].bar(range(len(means)), means.values, color='#087f8c')
     axes[1].axhline(0, color='#8a98a6', lw=1)
-    axes[1].set_xticks(range(len(means)), [f'{a}\nn={n}' for a,n in zip(['<−30','−30 to <−10','−10 to <10','10 to <30','≥30'],counts)])
+    labels_by_interval = {
+        -np.inf:'<−30', -30:'−30 to <−10', -10:'−10 to <10', 10:'10 to <30', 30:'≥30'}
+    axes[1].set_xticks(range(len(means)),
+                       [f'{labels_by_interval[interval.left]}\nn={int(counts.loc[interval])}' for interval in means.index])
     axes[1].tick_params(axis='x', labelsize=8)
     axes[1].set(xlabel='Observed change range (kt)', ylabel='Mean prediction minus observation (kt)',
                 title='Errors across intensity-change ranges')

@@ -185,6 +185,8 @@ def final_fit(arrays):
             path = RESULTS/f'{tag}.json'
             if path.exists() and (CHECKPOINTS/f'{tag}.pt').exists():
                 record = check_record(path)
+                assert record['selected_epochs'] == lock['variants'][key]['selected_epochs'], (
+                    'Validation epoch selection changed; use a fresh results directory for the final refit.')
                 model = make_model(X.shape[1], variant['width'])
                 model.load_state_dict(torch.load(CHECKPOINTS/f'{tag}.pt', map_location='cpu', weights_only=True))
             else:
