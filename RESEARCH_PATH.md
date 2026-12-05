@@ -45,3 +45,7 @@ The compact architecture is held constant across raw, three-PC, and 80%-variance
 | Transfer | Research questions, temporal-validation principles, and diagnostic reasoning | No annual feature rows, factor weights, or risk probabilities are transferred as neural inputs or labels |
 
 The project therefore develops its prediction task as the evidence becomes clearer. The intensity experiment does not validate the Florida-window probability or replace a landfall model. Its contribution is an evaluated deep learning method and a measured answer to the representation question.
+
+## 5. Examine usefulness beyond average error
+
+The [practical-use extension](DeepLearning/PRACTICAL_USE.md) asks whether aggregate skill survives cohort restrictions, how it changes with initial intensity, and whether fewer missed RI events justify more review cases. It also measures loaded-model CPU latency. This extension follows inspection of the primary results and is explicitly exploratory. A frozen development model supplies both validation and test screening forecasts; the refitted main model retains its original evaluation. The next confirmatory step requires fresh seasons and intended-user workload assessment.

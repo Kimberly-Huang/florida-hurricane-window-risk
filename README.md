@@ -36,6 +36,10 @@ Compact results average three seeds; paper width uses one. The compact raw model
 
 Xu et al.'s Figure 2 and Table 5 motivate the reimplementation. Their published 8.22 kt MAE uses 828 matched cases; our 1,348-case archive cohort differs. This is not a direct claim of outperforming the paper. Rapid-intensification recall is only 22.6% for the main model, and uncertainty is conditional on two test seasons and approximate storm-ID groups.
 
+## Practical relevance
+
+The [supplemental study](DeepLearning/PRACTICAL_USE.md) asks where the model helps and what a human-review workflow would cost in additional cases to inspect. It checks non-invest cohort robustness, shows larger errors at high initial intensity, measures CPU latency, and evaluates a validation-selected rapid-intensification screening rule. The rule catches 42 of 52 RI cases but sends 242 cases for review, including 200 without RI. This is an exploratory tradeoff analysis requiring fresh-season confirmation, not a deployed warning policy.
+
 ## Explore and reproduce
 
 | Location | Contents |

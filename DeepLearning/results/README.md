@@ -15,3 +15,5 @@
 | `model_bundle_manifest.json` | Release-bundle checksum and file inventory |
 
 `checkpoints/` and `model_bundle.zip` are excluded from Git. Regenerate them by training or download the published bundle with `code/fetch_demo_bundle.py`. Derived data and prediction rows are attributed to Xu et al. (2021), Zenodo DOI 10.5281/zenodo.4784610, CC BY 4.0.
+
+`practical/` contains the exploratory cohort, initial-intensity, screening-workload, and inference-latency study. Its separate development-model screening predictions must not be substituted for the main final-model predictions. See `../PRACTICAL_USE.md` for scope and reproduction.

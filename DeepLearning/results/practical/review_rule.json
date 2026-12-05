@@ -1,0 +1,9 @@
+{
+  "threshold_kt": 7.5,
+  "source": "Non-invest 2017-2018 validation cases only",
+  "model": "Frozen development compact_raw ensemble; no refit",
+  "empirical_validation_recall_target": 0.8,
+  "test_used_to_choose_threshold": false,
+  "status": "Exploratory extension designed after reviewing the primary test results; requires fresh-season confirmation.",
+  "limits": "Validation was also used for early stopping. The recall target is an illustrative research preference, not an agency requirement. No operational probability, guarantee, or cost-optimal threshold is claimed. Forecast input acquisition is outside the latency benchmark."
+}

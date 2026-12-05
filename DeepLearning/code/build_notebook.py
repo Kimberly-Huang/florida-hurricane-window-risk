@@ -82,7 +82,20 @@ def main():
        'Next steps require a new protocol: match the original comparison cohort, reconcile invest and named-storm identities, '
        'test additional independent seasons, and compare target-aware compression. '
        'No 2026 Florida landfall probability or emergency spending threshold is inferred from this regression experiment.')
-    md('## 8. Reproduction and demonstration\n\n'
+    md('## 8. Practical relevance: exploratory extension\n\n'
+       'This extension was designed after reviewing the primary test results. It checks non-invest cohort robustness, '
+       'initial-intensity regimes, and CPU inference latency. A separate frozen development ensemble supplies both '
+       'validation and test predictions for a human-review prototype. Its threshold is selected on validation only, '
+       'but the study requires fresh-season confirmation and is not an operational warning policy. '
+       'The 80% validation recall target is illustrative, and validation was also used for early stopping. '
+       'Read [Practical Value](../PRACTICAL_USE.md) for the full design and limitations.')
+    code("P = R / 'practical'\n"
+         "display(pd.read_csv(P / 'cohort_sensitivity.csv'))\n"
+         "display(pd.read_csv(P / 'screening_metrics.csv'))\n"
+         "display(pd.read_csv(P / 'screening_intervals.csv'))\n"
+         "display(pd.read_csv(P / 'inference_latency.csv'))\n"
+         "display(Image(filename=str(P / 'practical_evidence.png')))")
+    md('## 9. Reproduction and demonstration\n\n'
        'From the `DeepLearning/` project directory, after installing `requirements.txt`:\n\n'
        '```bash\npython code/download_data.py\npython code/prepare_data.py\n'
        'python -m unittest discover -s code -p "test_*.py"\n'

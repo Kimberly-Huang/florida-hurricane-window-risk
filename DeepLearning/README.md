@@ -95,6 +95,12 @@ python code/demo.py
 
 This historical demo provides no live-weather forecast, calibrated landfall probability, or emergency-management action threshold.
 
+## Practical value and further exploration
+
+The [practical-use study](PRACTICAL_USE.md) tests non-invest cohort robustness, initial-intensity regimes, validation-selected RI review rules, and measured CPU inference cost. On 876 non-invest cases, the main model achieves 8.70 kt MAE versus ridge at 10.60 kt. A separate development-model screening prototype identifies 42 of 52 RI cases while reviewing 242 cases, including 200 without RI. This quantifies the tradeoff between misses and workload; it is an exploratory result, not an operational action threshold.
+
+Run `python code/practical_analysis.py` after developing the models. Its outputs are in `results/practical/`. The primary experiment remains unchanged, and fresh-season confirmation is required.
+
 ## Conclusion
 
 A compact MLP learns useful intensity-change relationships on the held-out archive with far fewer parameters than the paper-width network. PCA retains predictor variance but loses forecast accuracy in this experiment. Average error and rare-event performance must be assessed separately. Future work should match the original cohort, reconcile storm identities, and test additional independent seasons under a new protocol.

@@ -146,15 +146,17 @@ def report(scores, paired, resources, ri):
       'with at least eight initializations. Average accuracy alone does not establish reliability for rare severe changes.')
     story.append(FrameBreak())
     h('5. Reflections')
-    p('The research progression makes target and representation choices explicit. Historical exploration reveals sparse '
-      'rare-event labels; annual PCA exposes uneven information retention; conditional-risk modeling separates a '
-      'computable estimate from a validated forecast. The neural ablation then tests compression against independent '
-      'outcomes. The 44 annual records inform the research question, while SHIPS supplies the neural inputs and labels. '
-      'Cohort filters, upstream filling, and validation timing remain essential to interpreting model skill.')
-    p('A stronger follow-up would reconstruct the exact 828-case comparison, reconcile invest-to-named-storm identities, '
-      'evaluate additional independent seasons, and test target-aware compression with a fresh validation protocol. '
-      'The current historical demo performs real forward passes, but supplies neither a calibrated landfall probability '
-      'nor an emergency-management spending threshold.')
+    p('Historical scarcity, annual PCA information loss, and conditional-risk sensitivity lead to the neural experiment. '
+      'The 44 annual records inform the question; SHIPS supplies neural inputs and labels. Predictive skill must be '
+      'tested against outcomes rather than inferred from explained variance.')
+    p('<b>Exploratory practical extension.</b> On 876 non-invest cases, the final compact model has 8.70 kt MAE versus '
+      '10.60 kt for ridge. A separate frozen development ensemble uses a 7.5 kt review threshold selected for 80% '
+      'empirical RI recall on 2017-2018 validation. In 2019-2020 it identifies 42/52 RI cases, but sends 242 cases '
+      'for review, including 200 without RI. This extension follows inspection of the primary test results; '
+      'fresh seasons and independent calibration are required. It demonstrates a workload tradeoff, not an operational warning policy.')
+    p('Next steps are fresh-season validation, matching the paper cohort, reconciling storm IDs, and measuring analyst '
+      'workload. The archived demo performs real forward passes; intensity-change regression does not supply a '
+      'calibrated landfall probability or emergency spending threshold.')
     h('6. References')
     refs=[
       '[1] W. Xu, K. Balaguru, A. August, N. Lalo, N. Hodas, M. DeMaria, and D. Judi. "Deep Learning Experiments for Tropical Cyclone Intensity Forecasts." Weather and Forecasting, 36, 1453-1470, 2021. doi:10.1175/WAF-D-20-0104.1.',
@@ -235,11 +237,11 @@ def poster(scores, paired, resources, ri):
     y=block(f'Published MLP: 8.22 kt MAE on 828 matched cases.<br/>Our paper-width MLP: {scores.loc["paper_mlp","mae_kt"]:.2f} kt on 1,348 archive cases.',x3,y,28)
     y=block('These cohorts are not directly comparable. PyTorch, batch size, stopping rules, and validation design also differ. This is an architectural reimplementation with a new controlled experiment.',x3,y,26)
     y=block('Only two seasons are tested. Upstream filling is inherited. Invest IDs can be reused or change when a storm is named; group independence is approximate.',x3,y,25)
-    y=section('Conclusion and demonstration',x3,y-14)
-    pca_worse=scores.loc['compact_pca80','mae_kt']>main.mae_kt
-    y=block('Compact networks can be evaluated on the same historical forecast cases as a paper-scale MLP. '
-            + ('Here, PCA compression loses predictive accuracy despite retaining substantial input variance.' if pca_worse else 'Here, PCA compression offers a measurable accuracy-size tradeoff.'),x3,y,27)
-    y=block('The local demo runs the fitted networks for an archived storm and time, then reveals the observed change. It is a historical research tool, not a 2026 landfall forecast.',x3,y,26)
+    y=section('Practical significance',x3,y-14)
+    y=block('Exploratory review prototype: a separate development model identifies <b>42/52 RI cases</b> among 876 non-invest cases, '
+            'but flags <b>242 cases</b>, including 200 without RI.',x3,y,27)
+    y=block('Its 7.5 kt review threshold is selected on 2017-2018 validation. The extension follows primary test inspection; '
+            'fresh-season confirmation is required. The demo remains a historical forecast explorer.',x3,y,26)
     assert y>175, f'Poster column 3 overflow: {y}'
     c.setStrokeColor(colors.HexColor('#c8d7df')); c.line(66,166,W-66,166)
     c.setFillColor(colors.HexColor(GRAY)); c.setFont('Sans',24)

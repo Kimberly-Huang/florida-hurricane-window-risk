@@ -1,0 +1,15 @@
+{
+  "status": "Exploratory extension designed after reviewing the primary test results; requires fresh-season confirmation.",
+  "machine": "arm64",
+  "processor": "arm",
+  "torch": "2.15.0",
+  "prediction_sha256": "70762eca5fcb20bf8ab6a880cc89fd10eeada31c44c8093c7797b7a2aee0f180",
+  "config_sha256": "0e7fab378a7a9e5eb0c1e7d689598a07edb0608eb56b1177b9a237d75c03c50c",
+  "checkpoint_sha256": {
+    "development_compact_raw_seed23.pt": "d4e5c0abd13767b193112e6032c67642c6dce47c42ce65c653cd711c5f5abdbb",
+    "development_compact_raw_seed42.pt": "531e1fbbfee854d1d21db7000d8ec46182f5aab8e1cebdb9d226efc838869f79",
+    "development_compact_raw_seed7.pt": "0edaa722c5644710dcb6bdffe5997c91f20b45fe1c7152b8b8111cdb072c93fd"
+  },
+  "units_source": "Xu et al. 2021, Table 7 and Appendix A1: vs0 is initial sustained wind in knots.",
+  "benchmark_scope": "Warm in-process CPU preprocessing plus forward passes; excludes loading weights, data acquisition, networking, and HTTP. Machine-specific; no GPU synchronization required."
+}

@@ -1,0 +1,5 @@
+model,batch_cases,members,median_ms,p95_ms,repeats,cpu_threads
+compact_raw,1,3,0.1767705,0.1786691,100,4
+compact_raw,128,3,0.430917,0.43996185,100,4
+paper_mlp,1,1,0.3293335,0.47446249999999995,100,4
+paper_mlp,128,1,3.2741670000000003,4.6281229,100,4
