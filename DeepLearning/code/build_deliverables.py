@@ -88,10 +88,11 @@ def report(scores, paired, resources, ri):
     comparison_word = 'lower' if diff.mae_difference_kt < 0 else 'higher'
     decisive = 'excludes zero' if diff.ci_high < 0 or diff.ci_low > 0 else 'includes zero'
     h('1. Introduction')
-    p('Tropical cyclone intensity forecasting requires learning nonlinear relationships between storm state and its environment. '
-      'This project reimplements the 24-hour multilayer perceptron (MLP) experiment of Xu et al. [1], who use SHIPS predictors '
-      'for intensity change and evaluate forecasts in independent Atlantic seasons. The extension asks whether unsupervised '
-      'PCA compression preserves predictive skill while reducing network size.')
+    p('This investigation develops from historical hurricane exploration to a testable deep learning question. Sparse '
+      'landfall labels and assumption-sensitive risk estimates motivate storm-level intensity prediction; annual-weather '
+      'PCA raises the question of information loss. We reimplement the 24-hour multilayer perceptron (MLP) of Xu et al. [1] '
+      'and test whether input compression preserves forecast skill. The experiment learns nonlinear relationships '
+      'between SHIPS predictors and observed wind change in independent Atlantic seasons.')
     h('2. Chosen Result')
     p('The target is the independent 2019-2020 intensity experiment in Fig. 2 and Table 5 of [1]. Table 5 reports MLP '
       'MAE 8.22 kt and RMSE 11.07 kt on 828 cases matched across operational models. This study uses all 1,348 unique '
@@ -145,10 +146,11 @@ def report(scores, paired, resources, ri):
       'with at least eight initializations. Average accuracy alone does not establish reliability for rare severe changes.')
     story.append(FrameBreak())
     h('5. Reflections')
-    p('A reproducible forecast experiment requires more than an architecture match: cohort filters, upstream filling, and '
-      'validation timing change the meaning of a score. The controlled compression study tests an assumption inherited '
-      'from the earlier annual-weather PCA project, using a new storm-level dataset and target. That earlier project\'s '
-      '44 annual records and Florida landfall probabilities are not neural-network training labels.')
+    p('The research progression makes target and representation choices explicit. Historical exploration reveals sparse '
+      'rare-event labels; annual PCA exposes uneven information retention; conditional-risk modeling separates a '
+      'computable estimate from a validated forecast. The neural ablation then tests compression against independent '
+      'outcomes. The 44 annual records inform the research question, while SHIPS supplies the neural inputs and labels. '
+      'Cohort filters, upstream filling, and validation timing remain essential to interpreting model skill.')
     p('A stronger follow-up would reconstruct the exact 828-case comparison, reconcile invest-to-named-storm identities, '
       'evaluate additional independent seasons, and test target-aware compression with a fresh validation protocol. '
       'The current historical demo performs real forward passes, but supplies neither a calibrated landfall probability '
@@ -186,8 +188,8 @@ def poster(scores, paired, resources, ri):
         return block(text,x,y-5,36,True,TEAL)
     main=scores.loc['compact_raw']; diff=paired.query('model == "compact_raw" and reference == "ridge"').iloc[0]
     y=section('Research question',x1,1375)
-    y=block('Predict 24-hour wind change from SHIPS inputs; test whether PCA preserves forecast accuracy.',x1,y,29)
-    y=block('Target: V(t + 24 h) - V(t), in knots.<br/>One sample is an existing storm at a forecast initialization time.',x1,y)
+    y=block('Historical event scarcity and uneven weather-factor retention motivate a test: can a compact MLP preserve forecast skill?',x1,y,29)
+    y=block('Target: V(t + 24 h) - V(t), in knots.<br/>Unit: one storm initialization.',x1,y)
     y=section('Paper and data',x1,y-14)
     y=block('Xu et al. (2021), Fig. 2 and Table 5 [1]. The SHIPS archive [2] provides 121 storm, atmospheric, and ocean predictors.',x1,y)
     for label,value in [('Development / validation','56,562 / 793 cases'),('Final training through 2018','58,995 cases'),('Independent 2019-2020 test','1,348 cases')]:

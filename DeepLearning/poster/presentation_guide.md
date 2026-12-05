@@ -2,7 +2,7 @@
 
 | Time | Content |
 |---|---|
-| 0:00–1:00 | Define 24-hour wind change. Introduce Xu et al. and the independent-season result investigated. |
+| 0:00–1:00 | Trace the question: sparse historical events, uneven weather-factor retention, and limits of conditional risk estimates. Introduce the resulting 24-hour intensity target and Xu et al. experiment. |
 | 1:00–2:30 | Explain the 121 predictors, temporal splits, and operational test inputs. |
 | 2:30–4:00 | Describe the network, MAE loss, validation selection, and controlled PCA variants. |
 | 4:00–6:00 | Read test errors and paired intervals. Explain why 7.74 versus 7.94 kt is not a clear architecture advantage. |

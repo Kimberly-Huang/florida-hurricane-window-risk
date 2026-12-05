@@ -21,6 +21,13 @@ def main():
          "if not (ROOT / 'results/comparison.csv').exists():\n    raise FileNotFoundError('Run this notebook from the project root or code directory.')\n"
          "R = ROOT / 'results'\npd.set_option('display.precision', 3)\n"
          "models = ['persistence', 'ridge', 'paper_mlp', 'compact_raw', 'compact_pca3', 'compact_pca80']")
+    md('## Research development\n\n'
+       'The repository develops the forecasting question through historical event exploration, environmental representation, '
+       'and probabilistic feasibility analysis. Sparse landfall labels constrain a rare-event learning task. '
+       'Uneven retention in annual-weather PCA motivates testing compression against predictive error, '
+       'while conditional-risk modeling highlights the need for observable outcomes and independent validation. '
+       'This experiment evaluates those questions using storm-level SHIPS data. Annual factors and risk probabilities '
+       'are not neural-network inputs or labels. See [the research path](../../RESEARCH_PATH.md).')
     md('## 1. Chosen result and scope\n\n'
        'The target is 24-hour maximum-wind change, in knots, for an existing cyclone. '
        'Xu et al. evaluate this experiment in Figure 2 and Table 5. The published 8.22 kt MAE and 11.07 kt RMSE '

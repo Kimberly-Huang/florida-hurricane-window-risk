@@ -2,9 +2,13 @@
 
 **Kimberly Huang · Columbia University · STAT UN3108: Applied Deep Learning and AI · Fall 2026**
 
-A reimplementation of the 24-hour intensity experiment in Xu et al. (2021), with a controlled study of PCA input compression. The target is the change in maximum sustained wind, in knots, for an existing cyclone. This is a historical forecasting experiment, not a Florida landfall probability model.
+The central experiment in a developing investigation of hurricane information and prediction: a reimplementation of Xu et al. (2021), extended with a controlled study of PCA input compression. The target is the change in maximum sustained wind, in knots, for an existing cyclone. This is a historical forecasting experiment, not a Florida landfall probability model.
 
 **Start here:** [executed notebook](code/Forecasting_experiments.ipynb) · [two-page report](report/huang_hurricane_intensity_2page_report.pdf) · [research poster](poster/huang_hurricane_intensity_poster.pdf)
+
+## Research context
+
+Historical event exploration identifies sparse labels for a narrow landfall target. Annual-weather PCA reveals uneven information retention, and conditional-risk modeling exposes strong dependence on assumptions. These findings motivate the testable question here: can a compact MLP learn storm-level intensity change, and does input compression preserve its forecast skill? See the [research path](../RESEARCH_PATH.md). The SHIPS predictors and fitted transforms are specific to this experiment; annual factors and risk estimates are not transferred as neural inputs.
 
 ## Chosen result
 
@@ -102,4 +106,4 @@ A compact MLP learns useful intensity-change relationships on the held-out archi
 - [Author code](https://github.com/DOE-ICoM/tropicalcyclone_MLP), pinned at `73800596fc824c6d3f150fc41af0bdb7b9c3a7dc`, **BSD-2-Clause**. Notice retained in `references/upstream_LICENSE`.
 - Software: [PyTorch](https://pytorch.org/docs/), [scikit-learn](https://scikit-learn.org/stable/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SciPy](https://scipy.org/), [Matplotlib](https://matplotlib.org/), [Jupyter](https://jupyter.org/), [Python](https://www.python.org/), [ReportLab](https://www.reportlab.com/), and [pypdf](https://pypdf.readthedocs.io/). Versions are pinned in the requirement files.
 
-Prepared as an individual Applied Deep Learning and AI course project. Earlier Florida hurricane-window coursework motivated the PCA question; its 44 annual records and risk estimates are not inputs or labels here. New work comprises the storm-level reimplementation, compression experiment, independent evaluation, and reproducible demonstration. OpenAI Codex assisted with implementation, experiment execution, and documentation. New code is MIT licensed; upstream code and data retain their own licenses.
+Prepared as an individual Applied Deep Learning and AI course project. The investigation develops through storm-history exploration, annual environmental representation, and probabilistic feasibility analysis documented in this repository. Its central contribution is the storm-level reimplementation, compression experiment, independent evaluation, and reproducible demonstration. OpenAI Codex assisted with implementation, experiment execution, and documentation. New code is MIT licensed; upstream code and data retain their own licenses.

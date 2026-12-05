@@ -1,40 +1,56 @@
-# Hurricane Intensity Forecasting and Florida Window Risk
+# Hurricane Intensity Forecasting with Deep Learning
 
-**Kimberly Huang · Columbia University · Fall 2026**
+**Kimberly Huang · Columbia University · STAT UN3108: Applied Deep Learning and AI · Fall 2026**
 
-This repository contains the STAT UN3108 Applied Deep Learning and AI final project and the earlier hurricane-risk study that motivated it. Each study has its own data, models, and interpretation.
+How can environmental information support useful hurricane predictions, and what is lost when that information is compressed?
 
-## Deep learning final project
+This repository develops that question through historical storm analysis, weather-factor exploration, probabilistic modeling, and a deep learning experiment. The central contribution is a reimplementation of Xu et al. (2021), extended with a controlled comparison of raw and PCA-compressed inputs for **24-hour tropical cyclone intensity forecasting**.
 
-The complete course project is in **[DeepLearning/](DeepLearning/README.md)**. It reimplements the storm-intensity MLP of Xu et al. (2021) and tests PCA input compression on independent 2019–2020 Atlantic records.
+**[Executed experiment](DeepLearning/code/Forecasting_experiments.ipynb) · [Report](DeepLearning/report/huang_hurricane_intensity_2page_report.pdf) · [Poster](DeepLearning/poster/huang_hurricane_intensity_poster.pdf) · [Run the models and demo](DeepLearning/README.md)**
 
-| Deliverable | Location |
+## Research development
+
+| Stage | Question and evidence | Contribution to the deep learning investigation |
+|---|---|---|
+| [Historical storm exploration](Task1/README.md) | What events are observed in the regional calendar window? The audited Florida-box filter contains no Category 4–5 landfalls. | Establishes the difficulty of learning a narrowly defined rare-event target and the importance of precise labels. |
+| [Environmental representation](Task2/README.md) | Can 13 September weather variables be represented by three factors? On 44 annual records, PCA retains 67.33% of variance, with uneven retention across variables. | Raises the question tested by the neural ablation: does compression preserve predictive information? |
+| [Probabilistic feasibility](Task3/README.md) | What assumptions are needed to turn regional activity into a Florida landfall probability? Estimates depend on priors and missing-weather assumptions. | Makes sample size, forecast horizon, and validation limits explicit; motivates a target with observable storm-level outcomes. |
+| [Deep learning and independent evaluation](DeepLearning/README.md) | Can an MLP learn 24-hour wind change, and how does PCA affect its skill? Test raw, three-PC, and 80%-variance inputs against baselines. | Provides the main experiment: 58,995 final training cases, 1,348 independent test cases, seed comparisons, uncertainty, and error analysis. |
+
+These stages form a progression of research questions. The neural experiment uses the published SHIPS storm-level dataset and freshly fitted preprocessing. Annual factors and conditional landfall probabilities provide methodological context; they are not fed into the neural network. [Research development and evidence](RESEARCH_PATH.md) explains the connections and differences in scale.
+
+## Main findings
+
+| Model | Test MAE (kt) | Test RMSE (kt) |
+|---|---:|---:|
+| Persistence | 10.54 | 16.44 |
+| Ridge regression | 9.65 | 13.61 |
+| Paper-width MLP | 7.94 | 10.79 |
+| **Compact MLP, raw inputs** | **7.74** | **10.87** |
+| Compact MLP, three PCs | 11.04 | 16.49 |
+| Compact MLP, 80%-variance PCA | 9.65 | 14.33 |
+
+Compact results average three seeds; paper width uses one. The compact raw model improves on ridge by 1.92 kt MAE (paired 95% interval for the reduction: 1.34–2.54 kt). Its small advantage over paper width is not clearly resolved. PCA compression loses accuracy under the registered training setup: **preserving input variance does not guarantee preserving forecast skill**.
+
+![Independent test comparison](DeepLearning/results/figures/test_mae.png)
+
+Xu et al.'s Figure 2 and Table 5 motivate the reimplementation. Their published 8.22 kt MAE uses 828 matched cases; our 1,348-case archive cohort differs. This is not a direct claim of outperforming the paper. Rapid-intensification recall is only 22.6% for the main model, and uncertainty is conditional on two test seasons and approximate storm-ID groups.
+
+## Explore and reproduce
+
+| Location | Contents |
 |---|---|
-| Project overview and reproduction instructions | [DeepLearning/README.md](DeepLearning/README.md) |
-| Executed experiment notebook | [Forecasting_experiments.ipynb](DeepLearning/code/Forecasting_experiments.ipynb) |
-| Code and frozen settings | [code/](DeepLearning/code/) · [config/](DeepLearning/config/) |
-| Data acquisition and attribution | [data/](DeepLearning/data/) |
-| Results, uncertainty, and error analysis | [results/](DeepLearning/results/) |
-| 36 × 24-inch research poster | [Poster PDF](DeepLearning/poster/huang_hurricane_intensity_poster.pdf) |
-| Two-page report | [Report PDF](DeepLearning/report/huang_hurricane_intensity_2page_report.pdf) |
-| Code license | [MIT license](DeepLearning/LICENSE) |
+| `Storm_history.ipynb`, `Task1/` | Historical tracks, counts, trend exploration, and event definition |
+| `Task2/` | Annual environmental data, PCA factors, and information-retention diagnostics |
+| `Task3/` | Conditional-risk modeling, sensitivity, and temporal backtesting |
+| `DeepLearning/code/`, `DeepLearning/config/` | Neural implementation, registered comparisons, tests, executed notebook, and demo |
+| `DeepLearning/data/`, `DeepLearning/results/` | Source instructions, provenance, predictions, metrics, and figures |
+| `DeepLearning/poster/`, `DeepLearning/report/` | Course presentation and two-page summary |
 
-The designated compact MLP achieves **7.74 kt MAE**, compared with **9.65 kt for ridge** and **7.94 kt for the paper-width MLP**, on 1,348 unique archived test cases. Three-PC compression increases MAE to 11.04 kt. The paper uses a different 828-case matched cohort, so this is not a direct claim of beating its published score.
+To reproduce the central experiment or run the fitted-model demo, enter `DeepLearning/` and follow its [setup instructions](DeepLearning/README.md). A verified model bundle is available in [Releases](https://github.com/Kimberly-Huang/florida-hurricane-window-risk/releases/tag/dl-v1.0.0). To inspect how the research question developed, follow the stages above; running those analyses is not a prerequisite for training the MLP.
 
-For the course project, first enter its self-contained directory:
+## Attribution and scope
 
-```bash
-cd DeepLearning
-```
+Developed as an individual deep learning project, building on the author's documented analyses in this repository. The [experiment documentation](DeepLearning/README.md#references-and-acknowledgements) credits Xu et al., the SHIPS archive, and software contributors. Exploration uses public NOAA products with recorded provenance. OpenAI Codex assisted with implementation, experiment execution, and documentation. New deep learning code is [MIT licensed](DeepLearning/LICENSE); upstream code and data retain their own notices.
 
-Then follow its README for dependency installation, training, the executed notebook, or the local fitted-model demo. Source-download instructions and a verified inference bundle are provided. All course deliverables and their actual development history are maintained in this repository.
-
-## Earlier hurricane-risk study
-
-[Research overview and original reproduction instructions](RISK_STUDY.md) document the prior annual-weather PCA and conditional Florida landfall analysis. Its files remain in `Storm_history.ipynb`, `Task1/`, `Task2/`, and `Task3/`.
-
-The studies have different targets: the final project predicts historical 24-hour wind change for existing storms; the earlier study investigates a narrow Florida landfall window. Its 44 annual weather records and conditional probability are not neural-network training labels. Neither study supplies an operationally validated emergency action threshold.
-
-## Attribution
-
-The deep learning project was prepared individually for STAT UN3108. OpenAI Codex assisted with implementation, experiment execution, and documentation. The project README credits the paper, source code, dataset, and software. New deep learning code is MIT licensed; upstream BSD code and CC BY 4.0 data retain their respective notices. The earlier study uses public NOAA products with provenance recorded in its source manifests.
+The project investigates predictive methods and their limitations. Historical intensity estimates and exploratory risk probabilities do not establish an operational emergency-management action threshold.

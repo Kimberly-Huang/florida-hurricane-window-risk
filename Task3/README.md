@@ -1,42 +1,39 @@
-# Task 3：预测风险模型
+# Probabilistic Feasibility and Validation Limits
 
-**研究版条件性基线：1.12%。** 事件为 2026 年 10 月 26 日至 11 月 10 日，至少一次以 Category 4–5 强度登陆佛州海岸；采用 UTC，结束时间为 11 月 11 日 00:00（不含）。发布日为 2026-10-12，气象前兆仍采用 9 月平均值，与 Task 2 保持一致。
+This stage examines the assumptions needed to translate environmental factors into a rare-event probability. Within the deep learning investigation, it clarifies why target definition, sample size, input availability, and independent validation must be addressed before model complexity.
 
-该数值依赖零事件先验、登陆转化率恒定和缺失气象变量的分布假设，**尚未成为经业务验证的预报**。模型内概率的近似 95% 可信区间为 **0.00086%–6.48%**，没有涵盖全部结构不确定性。它也不是对是否登陆的二元结果的区间预测。
+## Recorded conditional-risk experiment
 
-## 阅读顺序
+The target is at least one Category 4–5 Florida coastal landfall during October 26–November 10, 2026, using UTC and an exclusive end at November 11 00:00. The recorded issue date is October 12, 2026, with September environmental precursors.
 
-1. [Predictive_risk_model.ipynb](Predictive_risk_model.ipynb)：中文逐步说明、实际运行输出。
-2. [Task3_Findings.md](Task3_Findings.md)：完整方法、结果和限制，附英文交付段落。
-3. [baseline_forecast.json](outputs/baseline_forecast.json)：机器可读的基线与适用边界。
-4. [assumption_sensitivity.csv](outputs/assumption_sensitivity.csv)：先验、样本期与模型替代方案。
+The regional Poisson model uses the three annual factors from Task 2. A Beta conversion relates regional storms to the target landfall event. The **1.12% conditional research estimate** has an approximate model-conditional 95% interval of **0.00086%–6.48%**. This interval does not encompass all structural uncertainty and is not a prediction interval for a binary outcome.
 
-## 本次实际完成
+The modern audit finds 38 regional storms and zero target events in 1966–2025; 29 regional storms fall within 1982–2025. Consequently, the target probability depends materially on prior and conversion assumptions. The recorded input audit uses observed SST/ENSO while integrating over distributions for nine missing atmospheric variables. See the saved availability evidence rather than treating those distributions as measurements.
 
-- 重新核验事件标签：1966–2025 年有 38 个区域风暴、0 个目标登陆事件；1982–2025 年有 29 个区域风暴。
-- 将 Task 2 三因子接入带收缩先验的 Poisson 区域风暴模型，再通过 Beta 转化率得到目标事件概率。
-- 读取真实的 2026 年 9 月 OISST 与 Niño 3.4；9 个缺失大气变量保留为缺失，并对条件分布积分。
-- 对 2002–2025 年逐年回测；每折重新拟合标准化、PCA 和缺失数据分布。另用 1997–2025 年检查验证起点敏感性。
-- 对先验和模型结构做敏感性检查，保存源快照、哈希、拟合参数、数值积分样本与图表。
+## Evidence
 
-**数据修正：** NOAA R1 生产于 2026-03-17 停止，不能从该流取得 2026 年 9 月的风切变、湿度、气压。[NOAA 通知](https://psl.noaa.gov/data/notices/) 与 [本次访问记录](data/data_access_audit.json) 说明了原因与尝试结果。本次没有用历史均值冒充当前观测；也没有把不同再分析产品直接拼接。
+- [Executed risk analysis](Predictive_risk_model.ipynb) and [methods and findings](Task3_Findings.md).
+- [Baseline record](outputs/baseline_forecast.json), [assumption sensitivity](outputs/assumption_sensitivity.csv), and [event calibration audit](outputs/event_calibration_audit.csv).
+- [Validation summary](outputs/validation_summary.json): rolling-origin evaluation of regional counts, which does not validate the exact landfall probability.
+- [Input-access audit](data/data_access_audit.json) and source snapshots: forecast availability and provenance.
 
-## 复现
+## Reproduce
 
-在项目根目录运行；源快照已经保存，通常不需要联网：
+From the repository root:
 
-```sh
+```bash
 python -m pip install -r Task3/requirements.txt
 python Task3/prepare_task3_data.py
 python Task3/model_task3.py
 python Task3/test_task3.py
-jupyter nbconvert --to notebook --execute --inplace Task3/Predictive_risk_model.ipynb
 ```
 
-Notebook 本身重新运行主模型、概率积分及回测，然后展示结果。完整复现依赖同一仓库中的 Task 1 年度表、Task 2 历史气象表、PCA 代码、变换文件和 HURDAT2 源快照。不能只拷贝 Task3 文件夹。
+The analysis depends on the Task 1 annual table, Task 2 weather features and PCA code, and the saved HURDAT2 snapshot. Configuration is in `config.json`; the scripts implement the recorded window, not an arbitrary-date forecasting service. This exploratory environment is distinct from the pinned neural-experiment environment.
 
-参数见 [config.json](config.json)；程序针对 2026 年本研究窗口设计，并不是可直接配置任意日期的通用预报系统。依赖未锁定，数值库版本变化可能造成小幅浮点差异。
+## Implication for the neural experiment
 
-## 与后续任务的边界
+A computable probability is not necessarily a validated prediction. The [deep learning experiment](../DeepLearning/README.md) therefore investigates a more directly testable component of hurricane behavior: 24-hour intensity change for an existing storm. It uses observed storm-level outcomes, fixed temporal splits, baseline comparisons, and a controlled compression ablation.
 
-32,768 个 Sobol 数值积分点用于本次后验概率计算，物理范围筛选后保留 32,700 个。它们**不等于**已经完成 Task 4 要求的晚秋天气情景模拟和单变量不确定性归因。Task 4 仍需明确晚秋扰动、时间关联与归因方法；Task 5 仍需成本、可避免损失、提前量及行动权限，才能给出经论证的支出阈值。
+The conditional probabilities do not become neural labels or inputs. The comparison with ridge in the neural experiment is a same-target baseline comparison; this risk model addresses a different target and is not included in that performance ranking. Neither component establishes an operational emergency spending threshold.
+
+[Research development](../RESEARCH_PATH.md) · [Project overview](../README.md)
