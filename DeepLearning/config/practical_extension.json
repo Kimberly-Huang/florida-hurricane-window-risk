@@ -1,0 +1,16 @@
+{
+  "recorded_date": "2026-12-04",
+  "status": "Exploratory extension designed after reviewing the primary test results; requires fresh-season confirmation.",
+  "primary_models_unchanged": true,
+  "cohort": "Sensitivity on Atlantic identifiers numbered below 80; these are non-invest IDs, not a guarantee of storm status at every initialization.",
+  "initial_wind_bins_kt": [0, 34, 64, 96, 300],
+  "review_model": "Frozen development compact_raw ensemble, seeds 7, 23, 42; trained through 2016 and selected on 2017-2018. No refit for this prototype.",
+  "review_threshold_selection": "Largest half-knot threshold from -120 to 60 achieving at least 80% empirical RI recall on non-invest 2017-2018 validation cases.",
+  "ri_definition": "Observed dvs24 >= 30 kt; review uses predicted change >= selected threshold.",
+  "recall_target": 0.8,
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261204,
+  "benchmark_warmups": 10,
+  "benchmark_repetitions": 100,
+  "limits": "Validation was also used for early stopping. The recall target is an illustrative research preference, not an agency requirement. No operational probability, guarantee, or cost-optimal threshold is claimed. Forecast input acquisition is outside the latency benchmark."
+}
