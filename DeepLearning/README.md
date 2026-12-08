@@ -81,7 +81,13 @@ python -m pip install -r requirements-deliverables.txt
 python code/build_deliverables.py
 ```
 
-## Local demo
+## Browser demonstration
+
+**Hurricane Wind Lab** makes the experiment accessible without Python. The browser evaluates the saved compact ensemble, then reveals the archived outcome. Visitors can change wind units, compare average errors, inspect a difficult storm, and compare two human-review rules. All 1,348 browser forecasts agree with saved Python predictions within 0.0002 knots; see the [parity audit](results/web_inference_parity.json). [Web source, setup and presentation route](site/README.md).
+
+The screening panel reports a distinct development-model experiment; it does not turn the replay model into an operational alert system.
+
+## Local Python demo
 
 After training, run `python code/demo.py` and open **http://127.0.0.1:8766**. Select an archived storm and time, then run a forecast. The server performs actual network forward passes before returning the observed outcome for comparison. It binds locally; use `--port 8767` if needed.
 

@@ -27,3 +27,8 @@ The selected median-error case is `AL:AL142020:2020`; the highest-error case is 
 - **What comes next?** Match the comparison cohort, reconcile storm aliases, and test more seasons or target-aware compression under a fresh protocol.
 - **Why a 7.5 kt review threshold?** It is the largest candidate meeting an illustrative 80% empirical recall target on 2017–2018 validation. It is not the RI definition, a probability, or an agency-approved action rule. Test recall has a wide 63.0–93.1% bootstrap interval.
 - **Does more detection mean a better warning system?** Not by itself: the prototype adds 230 reviews to identify 33 additional RI cases. Its value depends on missed-event consequences, review capacity, input availability, and fresh-season validation.
+
+
+## Optional browser demonstration
+
+Use Hurricane Wind Lab for a plain-language explanation. [The three-minute route](../site/README.md#presentation-route-about-three-minutes) covers an archived forecast, its observed error, a difficult storm and the review-workload tradeoff. Keep this within the ten-minute presentation budget; omit other detail if showing the full route. The app performs real inference on historical inputs and clearly separates the final forecast model from the exploratory screening model.

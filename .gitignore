@@ -30,3 +30,8 @@ DeepLearning/data/processed/
 DeepLearning/results/checkpoints/
 DeepLearning/.cache/
 tmp/
+
+# Browser demo build output and hosting account metadata
+DeepLearning/site/dist/
+DeepLearning/site/node_modules/
+DeepLearning/site/.vercel/

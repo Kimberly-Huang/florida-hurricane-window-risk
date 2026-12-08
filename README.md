@@ -8,6 +8,10 @@ This repository develops that question through historical storm analysis, weathe
 
 **[Executed experiment](DeepLearning/code/Forecasting_experiments.ipynb) · [Report](DeepLearning/report/huang_hurricane_intensity_2page_report.pdf) · [Poster](DeepLearning/poster/huang_hurricane_intensity_poster.pdf) · [Run the models and demo](DeepLearning/README.md)**
 
+## A plain-language way into the research
+
+The browser demonstration, **Hurricane Wind Lab**, lets visitors run the frozen model on real archived cases, reveal the next-day outcome, and explore the workload of reviewing more potential rapid-intensification cases. It introduces wind change and prediction error in everyday language, with mph/knots switching and links back to the full experiment. [Run the web demo locally](DeepLearning/site/README.md).
+
 ## Research development
 
 | Stage | Question and evidence | Contribution to the deep learning investigation |

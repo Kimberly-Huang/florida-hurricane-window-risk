@@ -1,0 +1,8 @@
+{
+  "cases_checked": 1348,
+  "maximum_compact_difference_kt": 0.000007603515626897206,
+  "maximum_ridge_difference_kt": 0.000007010081894520681,
+  "tolerance_kt": 0.0002,
+  "source_prediction_sha256": "70762eca5fcb20bf8ab6a880cc89fd10eeada31c44c8093c7797b7a2aee0f180",
+  "weights_sha256": "34e46094ce5fee6823d533e63131ee3f9963aa70df9c25e9e0e581db040d1891"
+}
