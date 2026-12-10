@@ -1,0 +1,221 @@
+HURRICANE WIND LAB
+English speaking script and Q&A
+Kimberly Huang | Applied Deep Learning and AI
+
+About 800 spoken words. Aim for 9 minutes including clicks and pauses; the schedule allows a measured pace. Bracketed cues are not spoken. Questions are separate from the main talk. Rehearse once with a timer; skip the optional third example if needed.
+
+Before class: open https://hurricane-wind-lab.vercel.app, select knots, and keep the research sections collapsed. Start the talk on slide 1. Slides 11-14 are for questions only.
+
+MAIN TALK
+
+SLIDE 1 | 0:00-0:25 | Hurricane Wind Lab
+
+Hi everyone. My project is Hurricane Wind Lab. I study whether a small neural network can predict how a storm's wind speed will change over the next day. I will explain the model, show the results, and demonstrate both a reasonable forecast and a large miss.
+
+
+SLIDE 2 | 0:25-1:10 | The question: tomorrow's wind speed
+
+The starting point is a paper by Xu and colleagues, published in 2021. It uses a multilayer perceptron, or MLP, to predict changes in storm intensity.
+
+I reimplemented the architecture and asked two questions: can a much smaller network keep useful accuracy, and does compressing the inputs help?
+
+The target is wind change over 24 hours, measured in knots. One knot is about 1.15 miles per hour. This predicts storm strength, not where the storm will make landfall.
+
+
+SLIDE 3 | 1:10-2:10 | Separate years for training and testing
+
+[ACTION: Point to the table. Do not read every row count aloud.]
+
+I use the authors' released data, with 121 inputs describing the storm, atmosphere and ocean. Each row is one forecast time, so several rows can come from the same storm.
+
+I split the data by year. Development ends in 2016. The next two years are used for validation, including choosing when to stop training. I then refit the selected models through 2018 and test on 1,348 cases from 2019 and 2020.
+
+Scaling and other preprocessing use training data only. This helps prevent information from the test years from entering training.
+
+
+SLIDE 4 | 2:10-3:10 | Two hidden layers, three trained members
+
+The compact model takes 121 inputs and has two hidden layers, with 128 neurons in each. The first uses sigmoid and the second uses ReLU. The output is one number: the predicted wind change.
+
+So there are three trainable dense layers, including the output layer.
+
+I train three copies with different random seeds and average their predictions. This is an ensemble; it does not add more layers.
+
+Each copy has about 32,000 parameters. The wider model based on the paper has about 4.45 million. That makes model size an interesting comparison.
+
+
+SLIDE 5 | 3:10-4:10 | Training settings and measured time
+
+I use Adam, a batch size of 256, and a learning rate of point zero zero one for the compact model. The loss is mean absolute error: the average size of the prediction error.
+
+Training allows up to 80 epochs, with early stopping based on validation. The three final compact members use 22, 13 and 19 epochs.
+
+Training runs on a CPU with four threads, without a GPU. The compact ensemble takes about 26.5 seconds across development and final fitting. All 20 neural fitting runs take about 16 minutes. These times exclude data preparation and evaluation.
+
+
+SLIDE 6 | 4:10-5:00 | The compact model improves on a simple baseline
+
+Here, lower error is better. Assuming no wind change gives an average error of about 10.5 knots. Ridge regression, a simple linear baseline, gives 9.65.
+
+The compact ensemble reaches 7.74 knots, or about 8.9 miles per hour. It improves on ridge in this test.
+
+The wider network scores 7.94. That small difference is not statistically clear, so I would not claim the compact architecture is more accurate. It does retain useful accuracy with far fewer parameters.
+
+
+SLIDE 7 | 5:00-5:45 | Compressing the inputs reduced forecast skill
+
+Next, I use PCA to summarize the inputs with fewer numbers. I keep the same hidden layers and training setup.
+
+Three PCA components give an error of 11.04 knots. Twenty components give 9.65. Both are worse than keeping all 121 inputs.
+
+PCA preserves patterns of variation in the inputs. Those patterns are not always the information needed to predict wind change. In this experiment, compression loses forecast skill.
+
+
+SLIDE 8 | 5:45-6:30 | Average accuracy hides difficult cases
+
+Average error does not tell the whole story. Rapid intensification means a wind increase of at least 30 knots in 24 hours.
+
+There are 53 such cases in the test data. Using a predicted increase of 30 knots as the trigger, the main model identifies only 12.
+
+For the Delta example, it predicts an increase of about 16 knots, but the actual increase is 60. Let me show what that looks like in the demo.
+
+
+SLIDE 9 | 6:30-8:10 | Live demo: predict, reveal, compare
+
+[ACTION: Switch to the pre-opened website. Select knots if needed. Keep the expandable research sections closed.]
+
+This website runs the trained network in the browser. The weather inputs are historical, not live.
+
+[ACTION: Click Strengthening. The forecast runs automatically. Point to the initial and forecast wind speeds.]
+
+Here is Marco. The initial wind is 55 knots. The model predicts about 65 knots for the next day.
+
+[ACTION: Click Reveal the outcome. Wait for the result.]
+
+The archived outcome is 60 knots. The error is about five knots.
+
+[ACTION: Click Sudden strengthening, then Reveal the outcome.]
+
+Now Delta. The model predicts about 51 knots, but the outcome is 95. It misses much of the rapid strengthening.
+
+[ACTION: Optional, only if the clock is below 7:40: click Weakening, then Reveal the outcome.]
+
+[OPTIONAL LINE] For weakening, the forecast is about 26 knots and the outcome is 25.
+
+These selected examples illustrate behavior. The overall accuracy comes from all 1,348 test cases.
+
+[ACTION: Return to slide 10. Do not open the research comparison or review-threshold controls during the main talk.]
+
+
+SLIDE 10 | 8:10-9:00 | What this project contributes
+
+The main finding is that a small neural network can learn useful relationships for intensity forecasting. But compressing its inputs with PCA reduced accuracy, and rapid strengthening remains difficult.
+
+The practical value is a reproducible model that people can inspect, including its failures. I also explored how catching more extreme cases changes the workload for human reviewers.
+
+Before operational use, I would test more seasons, compare against official forecasts on matched cases, and study actual reviewer needs. Thank you. I am happy to take questions.
+
+DEMO BACKUP
+[If the website does not load within ten seconds, switch to backup slide 13.]
+The website is not loading, so I will use the same archived results shown here. Marco is a reasonable forecast. Delta is a large miss: about 51 knots predicted, compared with 95 observed. The key point is that average accuracy can hide major errors.
+[Return to slide 10. Do not troubleshoot during the talk.]
+
+IF TIME IS SHORT
+[If you reach slide 9 after 7:30, show Delta only. Skip the first and third examples, reveal the outcome, and return to slide 10.]
+
+QUESTIONS AND SHORT ANSWERS
+Answer the question first. Add detail only if asked. Use the backup slide or source reference when useful.
+
+1. How many layers does your model have?
+Two hidden layers with 128 neurons each, plus one output layer. That is three trainable dense layers. The input is not counted as a trainable layer. The three-member ensemble means three separate models, not a deeper network.
+[Reference: Slide 4 or backup slide 11]
+
+2. How long did you train it? Did you use a GPU?
+The raw compact ensemble took about 26.5 seconds across development and final fitting. Final fitting alone took about nine seconds. All 20 neural fitting runs took about 16 minutes, mostly because of the wider model. I used a four-thread CPU, not a GPU. These are recorded fitting times, excluding data preparation and evaluation.
+[Reference: Slide 5; results/training_summary.json]
+
+3. Why was training so fast? Is this really deep learning?
+It is a small multilayer neural network trained on tabular data, so the computation is modest. It follows the MLP approach in the selected paper. I would describe it as a compact two-hidden-layer network, not a very deep architecture. Training time alone does not determine whether a method is a neural network.
+[Reference: Slides 4-5]
+
+4. How many epochs? What does early stopping mean here?
+An epoch is one pass through the training data. I allowed up to 80, but used validation to select the stopping point. The final raw compact members were refitted for 22, 13 and 19 epochs. Early stopping used a patience of ten epochs and an improvement threshold of 0.05 knots.
+[Reference: Backup slide 11]
+
+5. Why use MLP rather than CNN, LSTM or Transformer?
+The input is a fixed table of weather features, not an image or an explicit sequence. An MLP matches the chosen paper and gives a clear starting point for comparing model size and PCA. I did not test those other architectures, so I cannot say they would perform worse.
+[Reference: Slides 2 and 4]
+
+6. What are the optimizer, loss, and learning rate?
+Adam and mean absolute error, with a batch size of 256. The compact learning rate is 0.001; the wider model uses 0.0001. MAE is also our main evaluation measure. It weights large errors less heavily than squared error, so I also examine extreme cases.
+[Reference: Slide 5]
+
+7. Why those activations, 128 neurons, and three seeds?
+Sigmoid followed by ReLU preserves the paper's activation sequence. A width of 128 is a manageable compact comparison, not a claimed optimum. I average three random seeds to reduce dependence on one initialization. The wider model has one seed, so the comparison is not a pure test of width alone.
+[Reference: Slide 4; config/experiment.json]
+
+8. Where does the data come from? How much did you use?
+I use the paper authors' released SHIPS-derived tables with 121 predictors. There are 56,562 development rows, 793 operational validation rows, and 1,348 test rows. Final fitting uses 58,995 rows through 2018. Rows are forecast times, not independent storms.
+[Reference: Slide 3]
+
+9. Why do the final training counts not equal development plus validation?
+Final fitting includes additional reanalysis records through 2018, while validation uses operational inputs only. They are different source subsets, so the counts do not simply add up.
+[Reference: Slide 3; protocol.md]
+
+10. How did you handle leakage and overfitting?
+I split by year and fit preprocessing on training data only. Validation selects training settings before the final refit. Early stopping and a small network help limit overfitting; there is no dropout in this model. The released data was already filled upstream, which limits how fully I can audit its original preprocessing.
+[Reference: Slide 3; protocol.md]
+
+11. What does 7.74 knots mean? Is that a confidence interval?
+It is the average absolute prediction error across the test cases, about 8.9 miles per hour. It is not a guaranteed error bound for any storm. The confidence interval for average MAE is about 6.85 to 8.66 knots; that is also not an individual forecast interval.
+[Reference: Slide 6; results/comparison.csv]
+
+12. How do you know the improvement is meaningful?
+I use 5,000 paired bootstrap samples of storm-ID groups, rather than treating each forecast time as independent. The compact-minus-ridge error difference has a 95 percent interval of about minus 2.54 to minus 1.34 knots, excluding zero. Storm IDs are only approximate groups, and we still have just two test seasons.
+[Reference: Slide 6; results/paired_comparisons.csv]
+
+13. Did you beat the original paper or official forecasts?
+I cannot make that claim. The paper reports results on 828 matched cases, while I use 1,348 archive cases. On my common test set, compact and paper-width models have similar accuracy; their small difference is not statistically clear. I have not made a matched comparison against official forecasts.
+[Reference: Slides 2 and 6]
+
+14. Why did PCA make the predictions worse?
+PCA keeps directions with high input variance, without considering the target. That can discard useful predictive information. Three components retain about 39 percent of variance; twenty retain about 81 percent. Both performed worse here. Different tuning might help, so this does not mean PCA always fails.
+[Reference: Slide 7]
+
+15. Why does it miss rapid intensification? How would you improve that?
+The experiment shows the weakness, but does not establish one cause. Rare extreme changes and an objective focused on average error are possible contributors. I would test a tail-aware loss or a separate rapid-intensification classifier, then evaluate it on new seasons and check the false-alarm cost.
+[Reference: Slide 8; proposed next experiment, not a completed result]
+
+16. Why do the backup slides say 42 out of 52, instead of 12 out of 53?
+Those are different experiments. Twelve out of 53 uses the final main model on all test cases. Forty-two out of 52 uses a separate development model on 876 non-invest cases, with a lower review trigger. The counts should not be compared as if only the threshold changed.
+[Reference: Slides 8 and 12]
+
+17. How did you choose 7.5 knots? Is it an alert threshold?
+It is the largest candidate trigger meeting an illustrative 80 percent recall target on validation data. The definition of rapid intensification stays at an observed 30-knot increase. The lower trigger finds more cases but sends 242 for review, including 200 without rapid intensification. This exploratory study came after inspection of the main results and needs new-season validation; it is not an operational alert rule.
+[Reference: Backup slide 12; PRACTICAL_USE.md]
+
+18. Is the demo doing real inference? Why these examples?
+Yes. The browser runs the saved three-member network on historical inputs. It agrees with the Python forecasts within 0.0002 knots on all 1,348 cases. Outcomes are loaded separately. I selected the examples after evaluation to show both success and failure, so they are not a random sample or evidence of overall accuracy.
+[Reference: Slide 9; results/web_inference_parity.json]
+
+19. What is your contribution, and what help did you use?
+I reimplemented the paper's approach, compared compact and PCA variants, and analyzed uncertainty and failure cases. I also added an exploratory review-workload study and a browser demo. The data and starting architecture are from the authors. OpenAI Codex assisted with implementation, execution and documentation; this assistance is disclosed in the repository.
+[Reference: Slide 10 and reference slide 14]
+
+20. What can this do in practice? Can people rely on it for warnings?
+Today it supports reproducible research and makes forecast behavior easier to inspect. It also helps study the tradeoff between missed events and human review workload. It is not ready for warnings or evacuation decisions. I would need fresh-season validation, matched official baselines and an evaluation with actual users.
+[Reference: Slide 10; PRACTICAL_USE.md]
+
+WHEN YOU DO NOT KNOW
+I have not tested that yet, so I would not want to guess. I would compare it using the same time-based split and evaluate it on new data.
+
+NUMBERS TO REMEMBER
+Architecture: 121 -> 128 -> 128 -> 1; two hidden layers; three ensemble members.
+Training: 22 / 13 / 19 final epochs; compact 26.5 seconds; all neural fits 16 minutes; CPU.
+Main result: 7.74 kt MAE; ridge 9.65; paper-width 7.94.
+Main rapid-intensification result: 12 of 53 cases identified.
+Demo: Marco 64.7 forecast / 60 outcome; Delta 50.8 / 95; weakening 26.4 / 25.
+
+EVIDENCE
+presentation/deck_source.mjs; results/training_summary.json; results/comparison.csv; results/paired_comparisons.csv; results/test_predictions.csv; results/web_inference_parity.json; protocol.md; PRACTICAL_USE.md.
+https://github.com/Kimberly-Huang/florida-hurricane-window-risk

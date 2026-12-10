@@ -6,6 +6,10 @@ Kimberly Huang · STAT UN3108 Applied Deep Learning and AI · Fall 2026
 
 [Slide deck (PDF)](huang_hurricane_wind_lab_slides.pdf) · [Live demo](https://hurricane-wind-lab.vercel.app) · [Technical Q&A](qa.md)
 
+**[English speaking script and short answers (PDF)](speaker_script.pdf)** · [Editable text](speaker_script.txt)
+
+The speaking script follows slides 1-10 with about 800 spoken words and a nine-minute target, including demonstration clicks and pauses. It includes exact demo actions, a shorter route, an offline fallback, and 20 likely questions with concise answers. Q&A is separate from the main talk. Rehearse once with a timer; actual delivery time depends on speaking pace.
+
 The deck contains **10 main slides and 4 backup slides**. Allow approximately nine minutes for the main presentation, including a 90-second demonstration, leaving time for questions. The editable presentation supplied with the project handoff includes speaker notes and can be downloaded as PowerPoint from its viewer. The PDF includes all backup pages for offline access.
 
 | Slides | Topic | Approximate time |
