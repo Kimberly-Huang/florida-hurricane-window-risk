@@ -1,0 +1,185 @@
+{
+  "runtime": {
+    "python": "3.13.7",
+    "machine": "arm64",
+    "device": "cpu",
+    "threads": 4,
+    "torch": "2.15.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.16.2"
+  },
+  "runs": [
+    {
+      "phase": "development",
+      "model": "compact_pca3",
+      "seed": 23,
+      "epochs_run": 12,
+      "selected_epochs": 4,
+      "fit_seconds": 2.7589295000070706
+    },
+    {
+      "phase": "development",
+      "model": "compact_pca3",
+      "seed": 42,
+      "epochs_run": 20,
+      "selected_epochs": 13,
+      "fit_seconds": 4.144463792035822
+    },
+    {
+      "phase": "development",
+      "model": "compact_pca3",
+      "seed": 7,
+      "epochs_run": 13,
+      "selected_epochs": 3,
+      "fit_seconds": 4.6065929169999436
+    },
+    {
+      "phase": "development",
+      "model": "compact_pca80",
+      "seed": 23,
+      "epochs_run": 23,
+      "selected_epochs": 15,
+      "fit_seconds": 5.55168216698803
+    },
+    {
+      "phase": "development",
+      "model": "compact_pca80",
+      "seed": 42,
+      "epochs_run": 27,
+      "selected_epochs": 17,
+      "fit_seconds": 5.1451565839815885
+    },
+    {
+      "phase": "development",
+      "model": "compact_pca80",
+      "seed": 7,
+      "epochs_run": 22,
+      "selected_epochs": 13,
+      "fit_seconds": 4.195112417044584
+    },
+    {
+      "phase": "development",
+      "model": "compact_raw",
+      "seed": 23,
+      "epochs_run": 23,
+      "selected_epochs": 13,
+      "fit_seconds": 3.889397374994587
+    },
+    {
+      "phase": "development",
+      "model": "compact_raw",
+      "seed": 42,
+      "epochs_run": 29,
+      "selected_epochs": 19,
+      "fit_seconds": 7.032087625004351
+    },
+    {
+      "phase": "development",
+      "model": "compact_raw",
+      "seed": 7,
+      "epochs_run": 32,
+      "selected_epochs": 22,
+      "fit_seconds": 6.548441958031617
+    },
+    {
+      "phase": "development",
+      "model": "paper_mlp",
+      "seed": 7,
+      "epochs_run": 56,
+      "selected_epochs": 56,
+      "fit_seconds": 509.35323662502924
+    },
+    {
+      "phase": "final",
+      "model": "compact_pca3",
+      "seed": 23,
+      "epochs_run": 4,
+      "selected_epochs": 4,
+      "fit_seconds": 0.6120251669781283
+    },
+    {
+      "phase": "final",
+      "model": "compact_pca3",
+      "seed": 42,
+      "epochs_run": 13,
+      "selected_epochs": 13,
+      "fit_seconds": 1.9705215829890221
+    },
+    {
+      "phase": "final",
+      "model": "compact_pca3",
+      "seed": 7,
+      "epochs_run": 3,
+      "selected_epochs": 3,
+      "fit_seconds": 0.502625958994031
+    },
+    {
+      "phase": "final",
+      "model": "compact_pca80",
+      "seed": 23,
+      "epochs_run": 15,
+      "selected_epochs": 15,
+      "fit_seconds": 2.2919625420472585
+    },
+    {
+      "phase": "final",
+      "model": "compact_pca80",
+      "seed": 42,
+      "epochs_run": 17,
+      "selected_epochs": 17,
+      "fit_seconds": 2.6660504160099663
+    },
+    {
+      "phase": "final",
+      "model": "compact_pca80",
+      "seed": 7,
+      "epochs_run": 13,
+      "selected_epochs": 13,
+      "fit_seconds": 2.035726667032577
+    },
+    {
+      "phase": "final",
+      "model": "compact_raw",
+      "seed": 23,
+      "epochs_run": 13,
+      "selected_epochs": 13,
+      "fit_seconds": 2.1363424580194987
+    },
+    {
+      "phase": "final",
+      "model": "compact_raw",
+      "seed": 42,
+      "epochs_run": 19,
+      "selected_epochs": 19,
+      "fit_seconds": 3.2296654999954626
+    },
+    {
+      "phase": "final",
+      "model": "compact_raw",
+      "seed": 7,
+      "epochs_run": 22,
+      "selected_epochs": 22,
+      "fit_seconds": 3.707355791993905
+    },
+    {
+      "phase": "final",
+      "model": "paper_mlp",
+      "seed": 7,
+      "epochs_run": 56,
+      "selected_epochs": 56,
+      "fit_seconds": 386.0926259160042
+    }
+  ],
+  "total_neural_fit_seconds": 958.4700029601809,
+  "compact_raw_total_fit_seconds": 26.54329070803942,
+  "compact_raw_final_fit_seconds": 9.073363750008866,
+  "scope": "Sum of recorded neural fitting calls. Excludes download, preprocessing, evaluation, and demo export. Machine-specific.",
+  "trainable_dense_layers": 3,
+  "hidden_layers": 2,
+  "hidden_units": [
+    128,
+    128
+  ]
+}

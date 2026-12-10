@@ -1,4 +1,6 @@
-# Local Python environments and installed dependencies
+# Local environments, caches, and preserved work outside the course submission
+.local_archive/
+DeepLearning/
 .deps/
 .venv/
 venv/
@@ -6,16 +8,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
-
-# Re-downloadable NOAA grid caches and local distribution bundles
-Task2/data/raw/*.nc
-Task2/data/raw/*.part
-Task3/data/raw/*.nc
-Task3/data/raw/*.part
-Task3/data/raw/core_access_attempt.html
-*_review_bundle.zip
-
-# Machine-specific files and credentials
+.cache/
+tmp/
 .DS_Store
 ._*
 .env
@@ -23,15 +17,12 @@ Task3/data/raw/core_access_attempt.html
 !.env.example
 *.pem
 *.key
-
-# Deep-learning data and local execution artifacts
-DeepLearning/data/raw/
-DeepLearning/data/processed/
-DeepLearning/results/checkpoints/
-DeepLearning/.cache/
-tmp/
-
-# Browser demo build output and hosting account metadata
-DeepLearning/site/dist/
-DeepLearning/site/node_modules/
-DeepLearning/site/.vercel/
+# Reproducible source downloads and execution artifacts
+data/raw/
+data/processed/
+results/checkpoints/
+results/model_bundle.zip
+# Static website builds and local hosting configuration
+site/dist/
+site/node_modules/
+site/.vercel/

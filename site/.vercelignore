@@ -1,0 +1,6 @@
+.vercel
+.env*
+node_modules
+tests
+README.md
+dist
